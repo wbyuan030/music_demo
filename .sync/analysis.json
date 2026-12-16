@@ -1,544 +1,1472 @@
 [
   {
+    "sha": "484e9d210aa1133f5dd59c27276526089cdf71c2",
+    "subject": "[build] Bump Windows PyInstaller versions (#18267)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u4ec5\u66f4\u65b0 yt-dlp \u81ea\u8eab Windows PyInstaller \u6253\u5305\u7684 wheel URL \u4e0e hash\uff0c\u4e0d\u6d89\u53ca extractor \u903b\u8f91\u3001client \u914d\u7f6e\u6216\u7aef\u70b9\u3002music_demo \u4e0d\u4f9d\u8d56 PyInstaller \u4e5f\u4e0d\u8fd0\u884c\u65f6\u8c03\u7528 yt-dlp\u3002",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "66f1f42f88c01399e4e80b415210c89b40ecd2a3",
+    "subject": "[ie/svt:play] Fix extaction for several URL types (#18261)",
+    "type": "T4",
+    "impact": "SVT Play (Swedish public broadcasting) extractor \u6539\u52a8\uff0cmusic_demo \u672a\u96c6\u6210 svt \u6765\u6e90\uff08\u4ec5\u6709 audius/bilibili/youtube\uff09\uff0c\u65e0\u5f71\u54cd\u3002",
+    "suggested_action": "\u65e0\u9700\u5904\u7406\u3002"
+  },
+  {
+    "sha": "132384822797e3e3c1cf3dc47142216087e2748a",
+    "subject": "[utils] Deprecate `encode_compat_str` (#17627)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u7eaf Python \u5de5\u5177\u51fd\u6570\u5e9f\u5f03\uff0c\u4e0d\u5f71\u54cd\u6211\u65b9 Rust \u4ee3\u7801",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "a65f28666d3739d774bd8a121311e636f5c7e9a7",
+    "subject": "[build] Require PyInstaller 5.8+ for Windows (#17817)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u6539\u52a8\u4ec5\u9650 yt-dlp \u7684 PyInstaller \u6253\u5305\u811a\u672c\uff08bundle/pyinstaller.py\uff09\uff0c\u4e0e music_demo \u7684 Rust extractor\u3001\u7aef\u70b9\u6216\u64ad\u653e\u903b\u8f91\u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u540c\u6b65\u3002"
+  },
+  {
+    "sha": "289541701b9333932448be5df9bc3a2968450959",
+    "subject": "[utils] `parse_m3u8_attributes`: Preserve empty quoted values (#17855)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002music_demo \u4e0d\u542b M3U8/HLS \u5c5e\u6027\u89e3\u6790\u5668\uff08YouTube/Bilibili \u5747\u8d70 DASH/HTML5 \u6d41\uff09\uff0crepo map \u4e2d\u65e0\u5bf9\u5e94 Rust \u6587\u4ef6\u3002",
+    "suggested_action": "skip"
+  },
+  {
+    "sha": "43f6de480079d3d2a9db3682a6150a781d9a3050",
+    "subject": "[rh:requests] Fix response reads and connection release (#17833)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u8be5\u6539\u52a8\u4ec5\u4fee\u590d yt-dlp \u5185\u90e8 Python requests \u9002\u914d\u5668\u7684\u54cd\u5e94\u8bfb\u53d6\u4e0e\u8fde\u63a5\u91ca\u653e\u903b\u8f91\uff08urllib3/SSLError/IncompleteRead \u5f02\u5e38\u5904\u7406\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 client \u914d\u7f6e\u3001\u7aef\u70b9\u3001\u63d0\u53d6\u903b\u8f91\u6216\u65b0\u7ad9\u70b9\u3002music_demo \u4e3a Rust/Tauri \u9879\u76ee\uff0c\u8fd0\u884c\u65f6\u4e0d\u8c03\u7528 yt-dlp\uff0c\u4e0d\u53d7\u5f71\u54cd\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "57d7bdb231083fb92561c5a344befa97c2ddb061",
+    "subject": "[rh:requests] Retain duplicate response headers (#17829)",
+    "type": "T4",
+    "impact": "\u65e0\u5173\u3002\u6539\u52a8\u4ec5\u9650 Python requests \u7f51\u7edc\u5904\u7406\u5668\uff08\u4fdd\u7559\u91cd\u590d response header\uff09+ generic extractor \u7684 Cloudflare \u6311\u6218\u5904\u7406 + \u6d4b\u8bd5\u6587\u4ef6\u3002music_demo \u4f7f\u7528\u81ea\u7814 Rust HTTP \u5ba2\u6237\u7aef\uff08reqwest\uff09\uff0c\u4e0d\u4f9d\u8d56 Python requests \u5e93\uff0c\u4e5f\u4e0d\u8d70 yt-dlp generic extractor \u7684 Cloudflare \u8def\u5f84\u3002",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\uff0c\u8df3\u8fc7\u3002"
+  },
+  {
+    "sha": "95d5e79d220e0dfcdedca60c2750b25dc63e7233",
+    "subject": "[ie/naver] Rework extractor (#18229)",
+    "type": "T4",
+    "impact": "\u5b8c\u5168\u91cd\u5199 Naver \u89c6\u9891/\u77ed\u89c6\u9891 extractor \u5e76\u89e3\u9664 Weverse \u5bf9 NaverBaseIE \u7684\u4f9d\u8d56\uff1bmusic_demo \u4e0d\u652f\u6301 Naver \u4e5f\u4e0d\u652f\u6301 Weverse\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55\u6211\u65b9\u6587\u4ef6\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\uff0c\u8df3\u8fc7\u3002"
+  },
+  {
+    "sha": "86991dfea6bcfd83eb25c29579026f60460aed13",
+    "subject": "Release 2026.12.12",
+    "type": "T4",
+    "impact": "\u672c commit \u4ec5\u4e3a release \u805a\u5408\uff08version.py \u7248\u672c\u53f7\u3001Changelog.md\u3001CONTRIBUTORS\u3001supportedsites.md\uff09\uff0c\u4e0d\u542b\u5b9e\u9645\u4ee3\u7801\u6539\u52a8\u3002\u5176\u4e2d\u5f15\u7528\u7684\u5b50 commit \u5305\u542b bilibili fix\uff08#18203\uff09\u548c youtube \u591a\u9879\u4fee\u590d\uff08tv_simply/webpage client extraction\u3001muxed m3u8 livestream \u7b49\uff09\uff0c\u9700\u5355\u72ec\u5206\u6790\u90a3\u4e9b\u5b50 commit\u3002",
+    "suggested_action": "\u8df3\u8fc7\u672c release commit\uff1b\u5355\u72ec\u62c9\u53d6 Changelog \u4e2d\u5f15\u7528\u7684 bilibili(#18203) \u548c youtube(#18199/#18196/#18251) \u5b50 commit diff \u505a\u7ffb\u8bd1\u5206\u6790\u3002"
+  },
+  {
+    "sha": "0a046790f7f0bbf3b8e8e5d518ed3e1d4f7beb2e",
+    "subject": "[build] Update 7 dependencies (#18240)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u8be5 commit \u4ec5\u66f4\u65b0 yt-dlp \u7684 Python \u4f9d\u8d56\u7248\u672c\uff08idna\u3001filelock\u3001python-discovery\u3001virtualenv\u3001cryptography\u3001pip\u3001uv\uff09\uff0c\u5168\u90e8\u4f4d\u4e8e bundle/requirements/\u3001pyproject.toml\u3001uv.lock\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u903b\u8f91\u3001client \u914d\u7f6e\u5e38\u91cf\u3001\u7aef\u70b9\u6216\u89e3\u6790\u8def\u5f84\u3002music_demo \u4e3a Rust/Tauri \u9879\u76ee\uff0c\u4e0d\u8fd0\u884c\u65f6\u8c03\u7528 yt-dlp\uff0c\u8fd9\u4e9b Python \u4f9d\u8d56\u5347\u7ea7\u5bf9\u5176\u65e0\u5f71\u54cd\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "b4fb1987821e52fe6e8cc8743a5ad29e523f0b95",
+    "subject": "[ie/tv4] Support new URL format (#18254)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u8be5 commit \u4fee\u6539\u7684\u662f tv4\uff08\u745e\u5178 TV4 \u7535\u89c6\u53f0\uff09extractor \u7684 URL \u6b63\u5219\uff0cmusic_demo \u4e0d\u652f\u6301 TV4 \u7ad9\u70b9\uff0c\u4ee3\u7801\u5e93\u4e2d\u65e0\u5bf9\u5e94\u6587\u4ef6\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "3a5a0766257299e7f57e77881efc8650b6feef13",
+    "subject": "[ie/bilibili] Fix download errors (#18203)",
+    "type": "T4",
+    "impact": "\u7eaf\u4e0b\u8f7d\u5c42\u4fee\u590d\uff1a\u4e3a Bilibili \u6240\u6709 format \u6dfb\u52a0 downloader_options http_chunk_size=10MB\uff0c\u56e0 Bilibili CDN \u62d2\u7edd\u65e0 Range / \u5f00\u653e Range \u8bf7\u6c42\uff1b\u540c\u65f6 BilibiliAudioBaseIE \u6539\u4e3a\u7ee7\u627f BilibiliBaseIE\uff08Python \u7c7b\u5c42\u7ea7\u91cd\u6784\uff09\u3002\u4e0d\u6d89\u53ca URL \u63d0\u53d6\u3001\u7b7e\u540d\u3001\u5b57\u6bb5\u89e3\u6790\u7b49 extractor \u903b\u8f91\u53d8\u66f4\u3002",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\u3002music_demo \u7684 bilibili/player.rs \u4ec5\u63d0\u53d6 playback URL\uff0c\u5b9e\u9645 HTTP \u6d41\u7531 Tauri \u5a92\u4f53\u64ad\u653e\u5668\u5904\u7406\uff0c\u64ad\u653e\u5668\u5e93\u81ea\u5e26\u5408\u7406\u7684 chunk/Range \u7b56\u7565\uff1b10MB chunk \u662f yt-dlp \u4e0b\u8f7d\u5668\u5185\u90e8\u914d\u7f6e\uff0c\u5bf9\u6211\u65b9\u65e0\u5f71\u54cd\u3002"
+  },
+  {
+    "sha": "20030aa2bb5af90e9ce505e7eff530f49f8d9ad6",
+    "subject": "[ie/urplay] Fix extractor (#18245)",
+    "type": "T4",
+    "impact": "URPlay (\u745e\u5178\u6559\u80b2\u5a92\u4f53 urplay.se/urskola.se) \u63d0\u53d6\u5668\u91cd\u6784\uff0c\u6539\u7528 JSON-LD \u89e3\u6790\u5e76\u589e\u52a0\u5730\u7406\u9650\u5236\u5904\u7406\u3002music_demo \u4ec5\u652f\u6301 YouTube/Bilibili/Audius\uff0c\u65e0 urplay \u6a21\u5757\uff0c\u5b8c\u5168\u65e0\u5173\u3002",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "232f3b1321b3b92f493940593e25cb40efa48f82",
+    "subject": "[utils] `limit_length`: Improve & allow partial application (#18253)",
+    "type": "T4",
+    "impact": "\u7eaf\u5185\u90e8 Python \u5de5\u5177\u51fd\u6570\uff08\u5b57\u7b26\u4e32\u622a\u65ad\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor\u3001\u7aef\u70b9\u3001client \u914d\u7f6e\u6216\u6d41\u9009\u62e9\u903b\u8f91\uff0cmusic_demo \u65e0\u5bf9\u5e94 Rust \u5b9e\u73b0",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "457c0768e8961121df02f16e42b4aad80d99329f",
+    "subject": "[utils] `random_user_agent`: Bump version range 152-158 => 153-159 (#18242)",
+    "type": "T4",
+    "impact": "yt_dlp/utils/networking.py \u4e2d\u901a\u7528 random_user_agent() \u7684 Chrome \u4e3b\u7248\u672c\u53f7\u8303\u56f4 +1\uff0c\u5c5e yt-dlp \u5185\u90e8 HTTP \u5c42\u5de5\u5177\uff0c\u975e YouTube extractor \u6570\u636e/\u903b\u8f91",
+    "suggested_action": "\u65e0\u9700\u540c\u6b65\uff1b\u6211\u65b9 youtube/api.rs \u82e5\u6709\u56fa\u5b9a UA \u6a21\u677f\u53ef\u62e9\u673a\u624b\u52a8 bump\uff0c\u4f46\u4e0d\u4f9d\u8d56\u6b64 commit"
+  },
+  {
+    "sha": "1e7a39a4dfd62b749ff82694cd04f4787934a098",
+    "subject": "[utils] Fix `limit_length` (#18248)",
+    "type": "T4",
+    "impact": "\u7eaf Python \u901a\u7528\u5b57\u7b26\u4e32\u622a\u65ad\u5de5\u5177\u51fd\u6570\u8fb9\u754c\u4fee\u590d\uff08length \u2264 3 \u65f6\u907f\u514d\u8d1f\u5207\u7247\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u903b\u8f91\u3001client \u914d\u7f6e\u3001\u7aef\u70b9\u6216\u7b7e\u540d\u7b97\u6cd5",
+    "suggested_action": "\u65e0\u9700\u540c\u6b65\uff1bmusic_demo \u65e0\u5bf9\u5e94 Rust \u4fa7 limit_length \u4f9d\u8d56"
+  },
+  {
+    "sha": "10200177af0dc881369a5e975138132d15ce8969",
+    "subject": "[fd/fragment] Apply downloader options to fragments (#18249)",
+    "type": "T4",
+    "impact": "yt_dlp/downloader/fragment.py \u2014 \u7eaf downloader \u5185\u90e8\u903b\u8f91\uff08\u5c06 downloader_options \u900f\u4f20\u7ed9 fragment_info_dict\uff09\uff0cmusic_demo \u662f\u64ad\u653e\u5668\u65e0 downloader \u6a21\u5757\uff0c\u4e0d\u6d89\u53ca",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "1cc573c4f1944a84f96c6ab683a7b1c05c30926d",
+    "subject": "[ie/youtube] Try to get muxed m3u8 formats for livestreams (#18251)",
+    "type": "T2",
+    "impact": "\u4e0a\u6e38\u5728 _video.py \u7684\u591a\u5ba2\u6237\u7aef\u8fed\u4ee3\u5faa\u73af\u4e2d\u65b0\u589e\uff1a(1) \u901a\u8fc7 videoDetails.isLive / liveBroadcastDetails.isLiveNow \u68c0\u6d4b\u76f4\u64ad\u6d41\uff0c\u672a\u767b\u5f55\u65f6\u8ffd\u52a0 android \u5ba2\u6237\u7aef\u3001\u6709 JSC \u65f6\u8ffd\u52a0 mweb \u5ba2\u6237\u7aef\u4ee5\u83b7\u53d6 muxed m3u8 \u683c\u5f0f\uff1b(2) \u5f15\u5165 excluded_clients \u96c6\u5408\u5c0a\u91cd -prefix \u6392\u9664\uff1b(3) \u5c06 JSC \u53ef\u7528\u6027\u5224\u65ad\u63d0\u5347\u4e3a is_jsc_enabled \u53d8\u91cf\u5e76\u5f71\u54cd made-for-kids / gated_community \u7684 web_embedded \u56de\u9000\u903b\u8f91\u3002\u6211\u65b9 youtube/player.rs\uff08166\u884c\uff09\u76ee\u524d\u65e0\u591a\u5ba2\u6237\u7aef\u8fed\u4ee3\u3001\u65e0 JSC director\u3001\u65e0\u76f4\u64ad\u6d41\u68c0\u6d4b\u8def\u5f84\uff0c\u6539\u52a8\u4e0d\u76f4\u63a5\u843d\u5165\u73b0\u6709\u5e38\u91cf/\u7aef\u70b9\u3002",
+    "suggested_action": "\u6682\u4e0d\u79fb\u690d\u3002\u82e5\u540e\u7eed\u9700\u652f\u6301\u76f4\u64ad\u6d41\u4e0b\u8f7d\uff0c\u9700\u5148\u5728 api.rs \u589e\u52a0 ANDROID / MWEB \u5ba2\u6237\u7aef\u914d\u7f6e\uff08client_version + ctx\uff09\uff0c\u518d\u5728 player.rs \u589e\u52a0 isLive \u68c0\u6d4b + \u6761\u4ef6\u8ffd\u52a0\u8bf7\u6c42\u903b\u8f91\uff1bexcluded_clients \u4e0e JSC \u5206\u652f\u53ef\u8df3\u8fc7\u3002\u5f53\u524d\u5bf9 music_demo \u65e0\u963b\u585e\u6027\u5f71\u54cd\u3002",
+    "skip": true,
+    "reason": "T2 \u903b\u8f91\u7ea7\u6539\u52a8\uff08\u7b7e\u540d/PO token/\u89e3\u6790\u8def\u5f84\uff09\uff0c\u9700\u4eba\u5de5\u9002\u914d\uff1b\u89c1 impact \u63cf\u8ff0"
+  },
+  {
+    "sha": "4a30f99a1bb1c9d1409e9ee0ce725fc94bee3be5",
+    "subject": "[ie/youtube] Fix `player_js_variant` extractor-arg (#18247)",
+    "type": "T4",
+    "impact": "\u91cd\u6784\u4e86 yt-dlp \u5185\u90e8 player JS variant \u9009\u62e9\u903b\u8f91\uff08FORCE_STS_V8\u2192FORCE_STS_SUFFIX\u3001variant map \u6309 STS suffix \u5206\u7ec4\u3001\u65b0\u589e override \u8bed\u6cd5\uff09\u3002\u6d89\u53ca tv/tv_downgraded/tv_samsung \u5ba2\u6237\u7aef\u914d\u7f6e\u53ca n/sig \u89e3\u5bc6\u7ba1\u7ebf\uff0cmusic_demo \u7684 Rust extractor\uff08youtube/api.rs \u7684 WEB_REMIX\u3001ANDROID_VR\uff09\u4e0d\u5b9e\u73b0 player JS variant \u9009\u62e9\u4e0e STS \u540e\u7f00\u8def\u7531\uff0c\u65e0\u5bf9\u5e94\u5e38\u91cf\u6216\u7aef\u70b9\u53d8\u66f4",
+    "suggested_action": "\u65e0\u9700\u79fb\u690d\u3002\u82e5\u672a\u6765 music_demo \u9700\u8981\u652f\u6301 tv/tv_downgraded \u5ba2\u6237\u7aef\u6216\u5b9e\u73b0 n/sig \u89e3\u5bc6\uff0c\u518d\u8ddf\u8fdb FORCE_STS_SUFFIX \u4e0e _DEFAULT_PLAYER_JS_VARIANT_OVERRIDES \u5e38\u91cf"
+  },
+  {
+    "sha": "c404ebb1d95c121005dccef65b551abe3b785cca",
+    "subject": "[build] Fix macOS build job (#18243)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u6539\u52a8\u4ec5\u6d89\u53ca yt-dlp \u81ea\u8eab .github/workflows/build.yml \u4e2d macOS universal2 wheel \u6784\u5efa\u7684 Homebrew Python \u5378\u8f7d\u903b\u8f91\uff0c\u4e0e music_demo \u7684 extractor\u3001\u64ad\u653e\u3001\u641c\u7d22\u7b49\u529f\u80fd\u5b8c\u5168\u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u6216\u540c\u6b65\u3002"
+  },
+  {
+    "sha": "bb55116bcd082c2ea5743e1a5cd466d9fd8ab639",
+    "subject": "[build] Mount build volume as read-only in verify step (#18238)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u4fee\u6539\u4e0a\u6e38 bundle/docker/compose.yml \u4e2d verify \u6b65\u9aa4\u7684 Docker volume \u6302\u8f7d\u4e3a\u53ea\u8bfb\uff08:ro\uff09\uff0c\u5c5e CI \u6784\u5efa\u57fa\u7840\u8bbe\u65bd\u6539\u52a8\uff0c\u4e0e YouTube/Bilibili extractor \u903b\u8f91\u3001\u7aef\u70b9\u3001client \u914d\u7f6e\u5747\u65e0\u5173\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\uff0c\u5ffd\u7565\u3002"
+  },
+  {
+    "sha": "d6100cdc32f954fcfc4585de3a8208b79b6526ae",
+    "subject": "[ci] Use `tar` in Windows challenge tests (#18239)",
+    "type": "T4",
+    "impact": "\u4ec5\u4fee\u6539 .github/workflows/challenge-tests.yml \u4e2d Windows CI \u7684\u89e3\u538b\u547d\u4ee4\uff08unzip\u2192tar\uff09\uff0c\u5c5e\u4e8e yt-dlp \u81ea\u8eab CI \u57fa\u7840\u8bbe\u65bd\u53d8\u66f4\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u903b\u8f91\u3001client \u914d\u7f6e\u6216\u7aef\u70b9\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u540c\u6b65\u3002"
+  },
+  {
+    "sha": "78bf75243d089eaa8b827de6f56e8f8816917c4d",
+    "subject": "[ie/youtube] Improve player JS debug output (#18223)",
+    "type": "T4",
+    "impact": "\u65e0\u76f4\u63a5\u5f71\u54cd\u3002\u8be5 commit \u4ec5\u6539\u8fdb yt-dlp \u5185\u90e8 player JS \u6784\u5efa\u51fd\u6570\u7684 debug \u65e5\u5fd7\uff08\u52a0 client \u524d\u7f00\uff09\u3001\u5c06 variant \u672a\u77e5\u65f6 fallback \u4e3a 'unknown'\u3001\u4ee5\u53ca URL \u62fc\u63a5\u91cd\u6784\uff08\u6700\u7ec8\u7528 update_url \u5f3a\u5236 scheme/netloc\uff09\u3002\u4e0d\u4fee\u6539\u4efb\u4f55 client \u5e38\u91cf\u3001\u7aef\u70b9\u3001\u6b63\u5219\u6216 STS \u7b97\u6cd5\u903b\u8f91\u3002\u6211\u65b9 youtube/player.rs\uff08166 \u884c\uff09\u548c youtube/api.rs \u4e0d\u6d89\u53ca player JS variant forcing \u673a\u5236\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "518fb6b14aceebb8c674a93946150ae71ff01b06",
+    "subject": "[update] Use `YTDLP_UPDATER_TOKEN` env var for GitHub auth (#18217)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u6539\u52a8\u4ec5\u6d89\u53ca yt-dlp \u81ea\u8eab\u7684 self-updater\uff08yt_dlp/update.py\uff09\u548c README \u6587\u6863\uff0c\u4e0e YouTube/Bilibili/Audius extractor\u3001client \u914d\u7f6e\u3001\u7aef\u70b9\u3001\u89e3\u6790\u903b\u8f91\u5747\u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u5230 music_demo\u3002"
+  },
+  {
+    "sha": "0a59d9c4b443130b73c1853acfd0ab660313add6",
+    "subject": "[ie/xhamster] Fix extractor (#18213)",
+    "type": "T4",
+    "impact": "xhamster extractor \u6539\u52a8\uff0cmusic_demo \u672a\u5b9e\u73b0 xhamster \u6765\u6e90\uff0c\u65e0\u5bf9\u5e94\u6587\u4ef6",
+    "suggested_action": "\u65e0\u9700\u5904\u7406\uff0c\u5ffd\u7565\u6b64 commit"
+  },
+  {
+    "sha": "65bef5dc8cfe1776c4d79da35e439dbdbb13a708",
+    "subject": "Restore backwards compat and fix docs for format filtering (#18211)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u6539\u52a8\u5168\u90e8\u5728 yt-dlp \u6838\u5fc3 format filter \u5f15\u64ce\uff08YoutubeDL.py \u7684 _NUMERIC_FIELDS \u96c6\u5408\u6269\u5c55 + \u5339\u914d\u903b\u8f91\u56de\u9000\uff09\u53ca\u5bf9\u5e94 test/README\u3002music_demo \u4e0d\u5b9e\u73b0 yt-dlp \u7684 format filter \u8868\u8fbe\u5f0f\u8bed\u6cd5\uff0c\u5176 YouTube/Bilibili/Audius extractor \u5404\u81ea\u786c\u7f16\u7801\u6d41\u9009\u62e9\u903b\u8f91\uff0c\u4e0d\u4f9d\u8d56\u8be5\u673a\u5236\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\uff0c\u8df3\u8fc7\u3002"
+  },
+  {
+    "sha": "b8c5f6f879e0f03dd6a1e2306dd16f9a23bb9cc1",
+    "subject": "Fix format filtering of numeric string values (#18210)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u8be5\u6539\u52a8\u4fee\u590d yt-dlp \u6838\u5fc3 YoutubeDL.py \u4e2d format filter \u8868\u8fbe\u5f0f\u89e3\u6790\u5668\u5bf9\u6570\u5b57\u5b57\u7b26\u4e32\u5b57\u6bb5\u7684\u8bef\u5224\uff08\u5c06\u975e _numeric_format_fields \u7684\u5b57\u6bb5\u6539\u4e3a\u8d70\u5b57\u7b26\u4e32\u6bd4\u8f83\u8def\u5f84\uff09\u3002music_demo \u7684 Rust extractor \u4e0d\u590d\u523b yt-dlp \u7684 format filter \u5f15\u64ce\uff0cYouTube \u7aef\u70b9\u7684\u6d41\u9009\u62e9\u903b\u8f91\uff08youtube/api.rs\u3001youtube/player.rs\uff09\u81ea\u884c\u6309\u5206\u8fa8\u7387/\u7f16\u89e3\u7801\u6311\u9009\uff0c\u4e0d\u6d89\u53ca\u901a\u7528 filter \u8868\u8fbe\u5f0f\u89e3\u6790\uff0c\u65e0\u9700\u540c\u6b65\u3002",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u6539\u52a8\u6211\u65b9\u4ee3\u7801\u3002"
+  },
+  {
+    "sha": "9aefef95ee89b43ba9debe676f4d5ca6644ad1c0",
+    "subject": "[cleanup] Misc (#18204)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u6539\u52a8\u4ec5\u6d89\u53ca\uff1aCONTRIBUTING.md/SECURITY.md \u6587\u6863\u63aa\u8f9e\u8c03\u6574\u3001test_jsc \u6d4b\u8bd5\u6587\u4ef6\u6ce8\u91ca\u7b14\u8bef\u4fee\u6b63\u3001YoutubeDL.py \u5185\u90e8 _NUMERIC_FIELDS/_format_fields \u96c6\u5408\u62c6\u5206\u91cd\u6784\uff08\u8bed\u4e49\u4e0d\u53d8\uff09\u3001extractor/common.py docstring \u91cd\u6392\u3001_jsruntime.py \u7684 import \u6e05\u7406\u3002\u5747\u4e0d\u89e6\u53ca\u6211\u65b9 YouTube/Bilibili/Audius extractor \u7684\u7aef\u70b9\u3001client \u914d\u7f6e\u3001\u7b7e\u540d\u6216\u6d41\u9009\u62e9\u903b\u8f91\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "8a9aca7067428e6f51179854f51da86d2c8dfab9",
+    "subject": "[ie/youtube] Give clear warnings for gated videos (#18202)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u8be5 commit \u4ec5\u5c06 yt-dlp Python \u5c42\u4e2d gated/age-restricted \u89c6\u9891\u7684\u544a\u8b66\u4ece self.to_screen(...) \u6539\u4e3a self.report_warning(...)\uff0c\u5e76\u5c06\u63aa\u8f9e\u4ece 'some formats may be missing' \u66f4\u65b0\u4e3a 'some (or all) formats may be missing'\u3002\u5ba2\u6237\u7aef\u9009\u62e9\u903b\u8f91\uff08append_client('web_embedded')\u3001append_client('web_creator')\uff09\u53ca\u5176\u89e6\u53d1\u6761\u4ef6\u5b8c\u5168\u672a\u53d8\uff0c\u65e0\u65b0\u589e\u5e38\u91cf/\u7aef\u70b9/\u7b7e\u540d/\u6b63\u5219\u3002",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\uff0c\u8df3\u8fc7\u3002music_demo \u662f\u72ec\u7acb Rust extractor\uff0c\u4e0d\u4f9d\u8d56 yt-dlp \u7684 warning \u4f53\u7cfb\uff1b\u544a\u8b66\u673a\u5236\u5c5e\u4e8e Python CLI \u5c42 UX\uff0c\u65e0\u5bf9\u5e94 Rust \u4ee3\u7801\u3002"
+  },
+  {
+    "sha": "26a646abd2f33ddfb7afcb7a416434bd7236feaf",
+    "subject": "[ie/spwn] Add extractor (#13536)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u65b0\u589e spwn.jp\uff08SPWN/SPWN Crew\uff09\u7ad9\u70b9 extractor\uff0cmusic_demo \u672a\u652f\u6301\u8be5\u6765\u6e90\uff0c\u4e0d\u6d89\u53ca youtube/bilibili/audius \u4efb\u4f55\u6587\u4ef6\u3002",
+    "suggested_action": "\u5ffd\u7565"
+  },
+  {
+    "sha": "ab5a021e6a0b4cf6d63a69afff130349776220aa",
+    "subject": "[ie/nrl] Fix extractor (#15869)",
+    "type": "T4",
+    "impact": "NRL\uff08\u56fd\u5bb6\u6a44\u6984\u7403\u8054\u8d5b\uff09extractor \u4fee\u590d\uff0cmusic_demo \u4e0d\u652f\u6301 NRL \u6765\u6e90\uff0c\u65e0\u6d89\u53ca\u6587\u4ef6",
+    "suggested_action": "\u8df3\u8fc7"
+  },
+  {
+    "sha": "55516e3b593d74ab6f4148a3e9c90889be588b89",
+    "subject": "[ie/canalalpha] Fix extractor (#17578)",
+    "type": "T4",
+    "impact": "\u65e0\u5173\u3002CanalAlpha\uff08\u745e\u58eb\u7535\u89c6\u53f0\uff09extractor \u7684\u4fee\u590d\uff08\u4ece\u7f51\u9875\u6293 __SERVER_STATE__ \u6539\u4e3a\u76f4\u8fde API https://api.canalalpha.ch/v1/media/{id}\uff09\uff0cmusic_demo \u4e0d\u652f\u6301\u8be5\u7ad9\u70b9\uff0crepo_map \u4e2d\u65e0\u5bf9\u5e94\u6587\u4ef6\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "fbd130eeecd3aa9838c3861e13251b5274292b0f",
+    "subject": "[ie/patreon] Extract duration for more videos (#18201)",
+    "type": "T4",
+    "impact": "Patreon extractor \u4e0d\u5728 music_demo \u652f\u6301\u8303\u56f4\u5185\uff08\u4ec5\u6709 Audius/Bilibili/YouTube\uff09\uff0c\u6539\u52a8\u5168\u5728 yt_dlp/extractor/patreon.py\uff0c\u4e0e\u6211\u65b9\u4ee3\u7801\u65e0\u5173",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\uff0c\u5ffd\u7565\u6b64 commit"
+  },
+  {
+    "sha": "a5dca02d457af407d48f89827126348a9f3e8df7",
+    "subject": "[utils] `update_url_query`: Add `safe` parameter (#13362)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u8fd9\u662f\u5bf9 yt-dlp Python \u5185\u90e8\u5de5\u5177\u51fd\u6570 update_url/update_url_query \u65b0\u589e safe \u53c2\u6570\uff08\u63a7\u5236\u67e5\u8be2\u5b57\u7b26\u4e32\u4e2d\u54ea\u4e9b\u5b57\u7b26\u4e0d\u505a\u767e\u5206\u53f7\u7f16\u7801\uff09\uff0c\u5c5e\u4e8e Python \u4fa7 URL \u62fc\u63a5\u5de5\u5177\u589e\u5f3a\u3002music_demo \u7684 Rust extractor \u5747\u901a\u8fc7 format! \u76f4\u63a5\u62fc\u63a5 URL\uff08\u5982 youtube/api.rs \u7684 youtubei \u7aef\u70b9\u3001bilibili/search.rs \u7684 search \u7aef\u70b9\uff09\uff0c\u6ca1\u6709\u5bf9\u5e94 update_url_query \u7684\u901a\u7528\u5de5\u5177\u51fd\u6570\uff0c\u4e5f\u4e0d\u5b58\u5728\u9700\u8981\u52a8\u6001\u63a7\u5236 safe \u5b57\u7b26\u7684\u9700\u6c42\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\uff0c\u8df3\u8fc7\u3002"
+  },
+  {
+    "sha": "2dac3f3f757706cf711f5dd8cef4ef8a8d845575",
+    "subject": "[ie/youtube] Fix `tv_simply` client extraction (#18199)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u672c commit \u4e3a TV \u7cfb\u5ba2\u6237\u7aef\uff08tv_tizen / tv_downgraded / tv_samsung / tv_simply\uff09\u65b0\u589e FORCE_STS_V8\u3001DISCARD_FETCHED_CONFIG \u914d\u7f6e\u6807\u5fd7\uff0c\u5e76\u91cd\u6784 _video.py \u4e2d player_url \u6784\u5efa\u903b\u8f91\u4f7f\u5176\u7531\u914d\u7f6e\u9a71\u52a8\u800c\u975e\u786c\u7f16\u7801\u5ba2\u6237\u7aef\u540d\u3002music_demo \u4ec5\u4f7f\u7528 WEB_REMIX \u4e0e ANDROID_VR\uff0c\u4e24\u8005\u5747\u4e0d\u547d\u4e2d\u8fd9\u4e9b\u65b0\u6807\u5fd7\uff08\u9ed8\u8ba4 False\uff09\uff0c\u63d0\u53d6\u7ba1\u7ebf\u884c\u4e3a\u4e0d\u53d8\u3002",
+    "suggested_action": "\u65e0\u9700\u6539\u52a8\u3002\u540e\u7eed\u82e5\u4e0a\u6e38 TV \u5ba2\u6237\u7aef\u884c\u4e3a\u518d\u6b21\u53d8\u66f4\u4e14 music_demo \u5f15\u5165 TV client \u65f6\u518d\u8bc4\u4f30\u3002"
+  },
+  {
+    "sha": "7d45d62874a90582613c17733d5f8321429f5c46",
+    "subject": "[ie/youtube] Fix webpage client extraction (#18196)",
+    "type": "T2",
+    "impact": "youtube/api.rs + youtube/player.rs\uff1a\u4e0a\u6e38\u91cd\u6784\u4e86 player_url \u89e3\u6790\u6d41\u7a0b\u2014\u2014(1) \u65b0\u589e guard\uff1aplayer_url \u4e3a\u7a7a\u65f6\u76f4\u63a5\u629b\u9519\uff1b(2) \u5c06 require_js_player \u5224\u65ad\u63d0\u524d\uff0c\u82e5\u4e0d\u9700\u8981 JS player \u5219 player_url \u7f6e None \u5e76\u8df3\u8fc7 ytcfg \u4e0b\u8f7d\uff1b(3) tv_downgraded \u7684 STS-v8 \u53d8\u4f53\u6784\u9020\u73b0\u5728\u4ec5\u5728 require_js_player=True \u65f6\u6267\u884c\uff1b(4) _extract_player_url \u7b7e\u540d\u6539\u4e3a\u540c\u65f6\u63a5\u6536 player_ytcfg \u4e0e webpage_ytcfg \u4e24\u4e2a\u53c2\u6570\u3002\u6211\u65b9 WEB_REMIX / ANDROID_VR \u8def\u5f84\u4e0d\u7ecf\u8fc7 tv_downgraded \u5206\u652f\uff0c\u4f46 guard \u548c require_js_player \u77ed\u8def\u903b\u8f91\u53ef\u80fd\u5f71\u54cd player.rs \u4e2d player_url \u7684\u63d0\u53d6\u987a\u5e8f\u3002",
+    "suggested_action": "\u4f4e\u4f18\u5148\u7ea7\u3002\u68c0\u67e5\u6211\u65b9 youtube/player.rs \u662f\u5426\u5728\u63d0\u53d6 player_url \u524d\u6709\u975e\u7a7a guard\uff1b\u786e\u8ba4 require_js_player \u4e3a false \u7684\u5ba2\u6237\u7aef\uff08\u5982 ANDROID_VR\uff09\u662f\u5426\u6b63\u786e\u8df3\u8fc7 JS player \u6784\u9020\u3002tv_downgraded \u76f8\u5173\u903b\u8f91\u65e0\u9700\u79fb\u690d\u3002",
+    "skip": true,
+    "reason": "T2 \u903b\u8f91\u7ea7\u6539\u52a8\uff08\u7b7e\u540d/PO token/\u89e3\u6790\u8def\u5f84\uff09\uff0c\u9700\u4eba\u5de5\u9002\u914d\uff1b\u89c1 impact \u63cf\u8ff0"
+  },
+  {
+    "sha": "8e2116f51251506f0f041f089695a375b528ed4b",
+    "subject": "Release 2026.12.06",
+    "type": "T4",
+    "impact": "\u7eaf release \u63d0\u4ea4\uff1a\u4ec5\u66f4\u65b0 version.py\u3001Changelog.md\u3001CONTRIBUTORS\u3001supportedsites.md\uff0c\u65e0\u5b9e\u9645\u4ee3\u7801\u903b\u8f91\u53d8\u66f4\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\u3002changelog \u4e2d\u63d0\u5230\u7684 YouTube \u76f8\u5173\u6539\u52a8\uff08Adjust default player clients / Rework player JS / ejs 0.9.0 / web_embedded fallback\uff09\u7684\u5b9e\u9645\u4ee3\u7801 diff \u5728\u5404\u81ea\u72ec\u7acb commit \u4e2d\uff0c\u9700\u5355\u72ec\u5206\u6790\u3002"
+  },
+  {
+    "sha": "7912b5ffb83f2ec6781f7945c295edd493522224",
+    "subject": "[ie/youtube] Adjust default player clients (#18187)",
+    "type": "T2",
+    "impact": "youtube/api.rs + youtube/player.rs\uff1a\u4e0a\u6e38\u5c06\u672a\u8ba4\u8bc1\u9ed8\u8ba4\u5ba2\u6237\u7aef\u4ece (tv_samsung, visionos, web) \u7f29\u51cf\u4e3a (tv_samsung, visionos)\uff08\u53bb\u6389 web\uff09\uff0c\u8ba4\u8bc1/\u4ed8\u8d39\u9ed8\u8ba4\u5ba2\u6237\u7aef\u4ece (tv_samsung, web_embedded, web) \u548c (web_creator, tv_samsung, web) \u7edf\u4e00\u6539\u4e3a (tv_downgraded, web)\u3002\u82e5\u6211\u65b9 player.rs \u5b9e\u73b0\u4e86\u591a\u5ba2\u6237\u7aef fallback \u94fe\uff0c\u9700\u540c\u6b65\u8c03\u6574\u987a\u5e8f\u5e76\u5f15\u5165 tv_downgraded \u914d\u7f6e\u3002",
+    "suggested_action": "1) \u68c0\u67e5 youtube/player.rs \u662f\u5426\u5b58\u5728\u591a\u5ba2\u6237\u7aef fallback \u903b\u8f91\uff1b\u82e5\u6709\uff0c\u79fb\u9664 unauthenticated \u9ed8\u8ba4\u94fe\u4e2d\u7684 web\uff0c\u8ba4\u8bc1/\u4ed8\u8d39\u94fe\u6539\u4e3a tv_downgraded + web\u30022) \u82e5\u6211\u65b9\u4ec5\u56fa\u5b9a\u4f7f\u7528 WEB_REMIX/ANDROID_VR \u4e24\u4e2a client\uff08\u65e0 fallback \u94fe\uff09\uff0c\u5219\u6b64 commit \u5bf9\u6211\u65b9\u65e0\u76f4\u63a5\u5f71\u54cd\uff0c\u6807\u8bb0\u4e3a\u89c2\u5bdf\u9879\u30023) \u6ce8\u610f tv_downgraded \u53ef\u80fd\u9700\u8981\u5728 api.rs \u65b0\u589e Innertube client \u914d\u7f6e\uff08client_name, version, key\uff09\u3002",
+    "skip": true,
+    "reason": "T2 \u903b\u8f91\u7ea7\u6539\u52a8\uff08\u7b7e\u540d/PO token/\u89e3\u6790\u8def\u5f84\uff09\uff0c\u9700\u4eba\u5de5\u9002\u914d\uff1b\u89c1 impact \u63cf\u8ff0"
+  },
+  {
+    "sha": "129be0853796361af82ee5ac3f8b4d8e4905a99f",
+    "subject": "[ie/youtube] Rework player JS handling (#18135)",
+    "type": "T2",
+    "impact": "\u6838\u5fc3\u6539\u52a8\u662f player JS variant/STS \u6c42\u89e3\u57fa\u7840\u8bbe\u65bd\u91cd\u6784\uff1a(1) variant map \u62c6\u5206\u4e3a 5-digit STS (V5) \u548c 8-digit STS (V8) \u4e24\u5957\uff0c\u65b0\u589e tcl \u7cfb\u5217 variant\uff1b(2) STS \u6b63\u5219\u4ece [0-9]{5} \u653e\u5bbd\u5230 [0-9]{5,8}\uff1b(3) _extract_player_responses \u8fd4\u56de\u503c\u4ece\u5355\u4e00 player_url \u53d8\u4e3a player_url_map (client\u2192url dict)\uff1b(4) N/S challenge \u8ffd\u8e2a\u6539\u4e3a per-player_url\uff1b(5) \u79fb\u9664 iframe_api \u515c\u5e95\u4e0b\u8f7d\uff1b(6) tv_downgraded/tv_samsung \u7279\u6b8a\u5904\u7406\uff08\u4ec5\u53d6 player_url\u3001\u5f3a\u5236 tcl variant\uff09\u3002\u6211\u65b9 music_demo \u7684 youtube/api.rs \u76f4\u63a5\u8d70 InnerTube API \u53d6\u6d41\uff0c\u4e0d\u505a n/sig deciphering\uff0c\u4e0d\u4f9d\u8d56 player JS\uff0c\u4e0a\u8ff0\u903b\u8f91\u5747\u4e0d\u9002\u7528\u3002_base.py \u65b0\u589e\u7684 tv_downgraded/tv_samsung webpage URL \u662f yt-dlp \u5185\u90e8 ytcfg \u83b7\u53d6\u7528\uff0c\u6211\u65b9\u65e0\u5bf9\u5e94\u673a\u5236\u3002",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\u3002\u6211\u65b9\u4e0d\u5b9e\u73b0 player JS \u6c42\u89e3\u5668\uff0c\u6b64 commit \u7684\u5168\u90e8\u6838\u5fc3\u903b\u8f91\uff08variant \u9009\u62e9\u3001STS \u89e3\u6790\u3001challenge bulk-solve\uff09\u5747\u5c5e\u4e8e yt-dlp \u5185\u90e8 JS solver \u57fa\u7840\u8bbe\u65bd\uff0c\u4e0e music_demo \u7684 InnerTube \u76f4\u8fde\u53d6\u6d41\u8def\u5f84\u65e0\u5173\u3002\u4ec5\u9700\u7559\u610f\uff1a\u82e5\u672a\u6765 YouTube \u5bf9 InnerTube \u54cd\u5e94\u4e2d\u7684 streamingData \u7ed3\u6784\u6709\u7834\u574f\u6027\u53d8\u66f4\uff08\u5982\u79fb\u9664 url \u5b57\u6bb5\u3001\u5f3a\u5236\u8981\u6c42 POT\uff09\uff0c\u518d\u5355\u72ec\u8bc4\u4f30\u3002\u5f53\u524d\u65e0 cargo test \u9700\u66f4\u65b0\u3002",
+    "skip": true,
+    "reason": "T2 \u903b\u8f91\u7ea7\u6539\u52a8\uff08\u7b7e\u540d/PO token/\u89e3\u6790\u8def\u5f84\uff09\uff0c\u9700\u4eba\u5de5\u9002\u914d\uff1b\u89c1 impact \u63cf\u8ff0"
+  },
+  {
+    "sha": "01e25cf591c18dc7561f16eec44debdd7fb85348",
+    "subject": "[ie/youtube] Update ejs to 0.9.0 (#18193)",
+    "type": "T4",
+    "impact": "EJS/JSC \u662f yt-dlp Python \u4fa7\u7684 JS challenge \u6c42\u89e3\u5668\uff08nsig/sig\uff09\uff0c\u6d89\u53ca vendor JS \u6587\u4ef6\u91cd\u5199\u3001meriyah \u5347\u7ea7\u3001pool/XOR \u63d0\u53d6\u903b\u8f91\u3001ESM \u6a21\u5757\u5316\u3002music_demo \u7684 Rust YouTube extractor\uff08youtube/api.rs, player.rs, search.rs\uff09\u4f7f\u7528 Innertube API + visitor token \u65b9\u6848\uff0c\u4e0d\u542b EJS/JSC \u7ec4\u4ef6\uff0c\u6b64\u53d8\u66f4\u4e0d\u5f71\u54cd\u6211\u65b9\u4ee3\u7801\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\u3002\u82e5\u672a\u6765\u6211\u65b9\u5f15\u5165 JS challenge \u6c42\u89e3\u673a\u5236\uff0c\u518d\u8bc4\u4f30\u662f\u5426\u79fb\u690d ejs 0.9.0 \u7684 pool/XOR solver \u903b\u8f91\u3002"
+  },
+  {
+    "sha": "01e0f23ea7176349d62845f32a6e06a8974bfa27",
+    "subject": "[build] Update 12 dependencies (#18099)",
+    "type": "T4",
+    "impact": "\u7eaf\u6784\u5efa\u4f9d\u8d56\u7248\u672c\u66f4\u65b0\uff08packaging, certifi, charset-normalizer, ruff, pyyaml \u7b49\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u903b\u8f91\u3001\u7aef\u70b9\u3001\u5e38\u91cf\u6216\u89e3\u6790\u8def\u5f84",
+    "suggested_action": "\u65e0\u9700\u4efb\u4f55\u64cd\u4f5c"
+  },
+  {
+    "sha": "22d4842c0ff5ea1a7a686d7f3467626cdb6f648d",
+    "subject": "[ie/rutube] Surface error messages given by the site (#17579)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u6539\u52a8\u4ec5\u9650 yt_dlp/extractor/rutube.py\uff08Rutube \u7ad9\u70b9\uff09\uff0cmusic_demo \u672a\u5b9e\u73b0 Rutube extractor\uff0c\u4e0d\u6d89\u53ca\u6211\u65b9\u4efb\u4f55\u6587\u4ef6\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "a09bdc57e3f0768240c4475192d1559a52285edd",
+    "subject": "[ie/MGTV] Support share URLs (#17224)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002music_demo \u672a\u5b9e\u73b0 MGTV\uff08\u8292\u679cTV\uff09extractor\uff0c\u8be5 commit \u4ec5\u4fee\u6539 yt_dlp/extractor/mgtv.py \u7684 URL \u6b63\u5219\u4e0e\u6d4b\u8bd5\u7528\u4f8b\uff0c\u4e0e\u6211\u65b9 src-tauri/src/ \u4e0b\u4efb\u4f55\u6587\u4ef6\u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "92976737e2cbc7a18438c269e2a497815bf95cf6",
+    "subject": "[ie/zdf:channel] Fix extraction for certain shows (#17963)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u8be5 commit \u4fee\u6539\u7684\u662f yt-dlp \u7684 ZDF\uff08\u5fb7\u56fd\u516c\u5171\u7535\u89c6\u53f0\uff09extractor\uff0cmusic_demo \u4e0d\u652f\u6301 ZDF \u6765\u6e90\uff0c\u4ee3\u7801\u5730\u56fe\u4e2d\u65e0 zdf/ \u76ee\u5f55\u3002",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "d284ba0275e4b21f1989bccc154f24cefe662497",
+    "subject": "[ie/facebook] Fix description extraction when logged-in (#18130)",
+    "type": "T4",
+    "impact": "\u65e0\u3002music_demo \u65e0 Facebook extractor\uff0c\u4ec5\u652f\u6301 YouTube/Bilibili/Audius\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "dd60cf8fa3843279fb0286ffdadd60a8da78ffea",
+    "subject": "[ie/youtube:tab] Support show and course lockups (#18192)",
+    "type": "T4",
+    "impact": "\u4fee\u6539\u7684\u662f yt_dlp/extractor/youtube/_tab.py \u4e2d YoutubeTabBaseInfoExtractor \u7684 lockup content_type \u5206\u652f\uff08\u65b0\u589e LOCKUP_CONTENT_TYPE_SHOW / LOCKUP_CONTENT_TYPE_COURSE\uff09\uff0c\u4ee5\u53ca\u5bf9\u5e94\u6d4b\u8bd5\u5939\u5177\u3002music_demo \u6ca1\u6709 YouTube tab\uff08channel tabs: videos/playlists/podcasts/releases/shows/courses\uff09extractor\uff0c\u4ec5\u6709 search\u3001player\u3001api \u4e09\u4e2a\u6a21\u5757\uff0c\u4e0d\u6d89\u53ca lockup \u89e3\u6790\u3002",
+    "suggested_action": "\u8df3\u8fc7\u3002\u6211\u65b9\u65e0 _tab \u5bf9\u5e94\u6587\u4ef6\uff0cshow/course lockup \u7c7b\u578b\u4e0e music_demo \u5f53\u524d\u529f\u80fd\u65e0\u5173\u3002\u82e5\u672a\u6765\u5b9e\u73b0 YouTube channel tab \u529f\u80fd\u518d\u56de\u770b\u6b64 commit\u3002"
+  },
+  {
+    "sha": "185c7ac6edf98a09afddb66a2a5f6bc4bf87cb9a",
+    "subject": "[ie/studyflix] Add extractor (#17867)",
+    "type": "T4",
+    "impact": "\u65e0\u3002studyflix.de \u4e3a\u5fb7\u56fd\u6559\u80b2\u89c6\u9891\u5e73\u53f0\uff0cmusic_demo \u4ec5\u652f\u6301 YouTube/Bilibili/Audius/WeChat\uff0c\u4e0e\u6b64\u7ad9\u70b9\u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u6216\u6539\u52a8\u3002"
+  },
+  {
+    "sha": "7986d4ab8bc6437cad03d20c86013c9c9dc7514b",
+    "subject": "[ie/screenrec] Fix m3u8 formats extraction (#18132)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u6539\u52a8\u4ec5\u6d89\u53ca yt_dlp/extractor/screenrec.py\uff08ScreenRec \u7ad9\u70b9 extractor\uff09\uff0cmusic_demo \u672a\u5b9e\u73b0\u8be5\u6765\u6e90\uff0c\u4e0d\u5f71\u54cd\u6211\u65b9 YouTube/Bilibili/Audius \u4efb\u4f55\u6587\u4ef6\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\uff0c\u8df3\u8fc7\u3002"
+  },
+  {
+    "sha": "29fd6035d06894671b0335471468703578763c31",
+    "subject": "[ie/youtube] Add another `web_embedded` fallback (#18188)",
+    "type": "T2",
+    "impact": "youtube/player.rs \u7684\u5ba2\u6237\u7aef\u56de\u9000\u94fe\uff1a\u65b0\u589e _is_gated_community \u68c0\u6d4b\uff08LOGIN_REQUIRED + reason='Please sign in'\u2192append web_embedded\uff09\uff0c\u5e76\u8c03\u6574 ios_producer \u7684\u9644\u52a0\u6761\u4ef6\uff08\u4ece'\u672a\u8ba4\u8bc1\u65f6\u624d\u52a0'\u6539\u4e3a'android_vr/visionos \u5e74\u9f84\u95e8\u63a7\u65f6\u76f4\u63a5\u52a0'\uff09\u3002\u5f71\u54cd\u6211\u65b9 WEB_REMIX/ANDROID_VR \u4e4b\u5916\u7684 web_embedded \u56de\u9000\u8def\u5f84\u3002",
+    "suggested_action": "\u5728 player.rs \u7684\u56de\u9000\u903b\u8f91\u4e2d\uff1a(1) \u65b0\u589e\u5bf9 playabilityStatus.status=='LOGIN_REQUIRED' \u4e14 reason=='Please sign in' \u7684\u68c0\u6d4b\uff1b(2) \u547d\u4e2d\u65f6\u8ffd\u52a0 web_embedded \u5ba2\u6237\u7aef\u5c1d\u8bd5\uff1b(3) \u5c06 ios_producer \u7684\u9644\u52a0\u6761\u4ef6\u4ece is_authenticated \u5224\u65ad\u6539\u4e3a\u5e74\u9f84\u95e8\u63a7+android_vr/visionos \u65e0\u6761\u4ef6\u9644\u52a0\u3002\u9700\u786e\u8ba4\u6211\u65b9 player.rs \u662f\u5426\u5df2\u5b9e\u73b0\u591a\u5ba2\u6237\u7aef\u56de\u9000\u94fe\uff0c\u82e5\u672a\u5b9e\u73b0\u5219\u4f18\u5148\u7ea7\u53ef\u964d\u3002",
+    "skip": true,
+    "reason": "T2 \u903b\u8f91\u7ea7\u6539\u52a8\uff08\u7b7e\u540d/PO token/\u89e3\u6790\u8def\u5f84\uff09\uff0c\u9700\u4eba\u5de5\u9002\u914d\uff1b\u89c1 impact \u63cf\u8ff0"
+  },
+  {
+    "sha": "cf8ce41aae220a49bb23194afb7785059a1aa523",
+    "subject": "[ie/servus] Fix DASH formats extraction (#18190)",
+    "type": "T4",
+    "impact": "Servus (DMAX) \u662f\u5fb7\u56fd\u6d41\u5a92\u4f53\u7ad9\u70b9\uff0cmusic_demo \u65e0\u5bf9\u5e94 extractor\uff0c\u4e0d\u5f71\u54cd\u6211\u65b9\u4efb\u4f55\u6587\u4ef6",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "6f132dc1cedc22e6349cfb42442b727f3f9a3148",
+    "subject": "[rh:urllib] Close file responses after `read(-1)` (#17827)",
+    "type": "T4",
+    "impact": "yt-dlp \u5185\u90e8 Python urllib \u7f51\u7edc\u5c42\u7684\u6587\u4ef6\u54cd\u5e94\u8d44\u6e90\u7ba1\u7406\u4fee\u590d\uff0cmusic_demo \u4f7f\u7528 Rust \u81ea\u7814\u7f51\u7edc\u6808\uff08reqwest\uff09\uff0c\u4e0d\u4f9d\u8d56 yt-dlp \u7684 networking \u6a21\u5757\uff0c\u65e0\u5f71\u54cd",
+    "suggested_action": "\u5ffd\u7565"
+  },
+  {
+    "sha": "6bc92c0366a06c0b87f05348155243be7a0e2207",
+    "subject": "[utils] `smuggle_url`: Prevent input data mutation (#17851)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u8fd9\u662f yt-dlp Python \u5185\u90e8\u5de5\u5177\u51fd\u6570 smuggle_url \u7684 bug fix\uff08\u907f\u514d\u4fee\u6539\u8c03\u7528\u65b9\u4f20\u5165\u7684 dict\uff09\uff0c\u5c5e\u4e8e yt-dlp \u8fd0\u884c\u65f6\u5185\u90e8\u6570\u636e\u4f20\u9012\u673a\u5236\u3002music_demo \u4e3a\u72ec\u7acb Rust \u5b9e\u73b0\uff0c\u4e0d\u4f7f\u7528 smuggle/unsmuggle URL \u6a21\u5f0f\uff0c\u65e0\u4efb\u4f55\u5bf9\u5e94\u6587\u4ef6\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "2cae166fe498a2eddf93ce2b363cc171f40612ea",
+    "subject": "[rh:urllib] Remove `Proxy-Authorization` header on HTTP redirect (#18179)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u8be5\u6539\u52a8\u4f4d\u4e8e yt-dlp \u5185\u90e8 Python urllib \u7f51\u7edc\u5c42\uff08RedirectHandler \u7684 header \u5265\u79bb\u903b\u8f91\uff09\uff0cmusic_demo \u4f7f\u7528 Rust reqwest \u81ea\u7ba1 HTTP \u6808\uff0c\u4e0d\u4f9d\u8d56 yt-dlp \u8fd0\u884c\u65f6\u3002",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "6ec0efa13776281ec417469a220a102d0dc8d529",
+    "subject": "[rh:urllib] Only remove auth header on cross-origin redirect (#18178)",
+    "type": "T4",
+    "impact": "\u7eaf yt-dlp \u5185\u90e8 Python urllib redirect handler \u884c\u4e3a\u53d8\u66f4\uff08Authorization \u5934\u4ec5\u5728\u8de8\u57df\u91cd\u5b9a\u5411\u65f6\u5265\u79bb\uff09\u3002music_demo \u8fd0\u884c\u65f6\u4e0d\u8c03\u7528 yt-dlp\uff0cRust \u4fa7\u4f7f\u7528 reqwest\uff0c\u65e0\u5bf9\u5e94\u903b\u8f91\u3002",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\uff0c\u8df3\u8fc7\u3002"
+  },
+  {
+    "sha": "74783ff0fa868813bbecce7f9ba6e1c964e4ca8d",
+    "subject": "[rh:urllib] Remove `Authorization` header on HTTP redirect (#18175)",
+    "type": "T4",
+    "impact": "yt-dlp \u5185\u90e8 urllib \u7f51\u7edc\u5c42\u7684\u91cd\u5b9a\u5411\u5b89\u5168\u4fee\u6b63\uff0c\u4e0e music_demo \u65e0\u5173\u3002music_demo \u4f7f\u7528 Rust reqwest \u505a HTTP \u8bf7\u6c42\uff0creqwest \u9ed8\u8ba4\u5728\u8de8\u57df\u91cd\u5b9a\u5411\u65f6\u5df2\u81ea\u52a8\u5265\u79bb Authorization \u5934\uff0c\u884c\u4e3a\u4e00\u81f4\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\u3002"
+  },
+  {
+    "sha": "d72808cbcc05abf36a4090c07b5bcbc1e7eaae4e",
+    "subject": "[docs] Add a security policy (#18145)",
+    "type": "T4",
+    "impact": "\u7eaf\u6587\u6863/\u5b89\u5168\u7b56\u7565\u6587\u4ef6\uff08SECURITY.md\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u4ee3\u7801\u3001\u7aef\u70b9\u3001\u5e38\u91cf\u6216\u903b\u8f91\u53d8\u66f4",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u6216\u9002\u914d"
+  },
+  {
+    "sha": "f1e037e988d331c9f8cef2c895d53cec542063df",
+    "subject": "[pp/ffmpeg] Avoid partial initialization of postprocessors (#18173)",
+    "type": "T4",
+    "impact": "postprocessor/ffmpeg.py \u5185\u90e8\u521d\u59cb\u5316\u987a\u5e8f\u8c03\u6574\uff0c\u4e0e music_demo \u7684 extractor/playback \u5c42\u65e0\u5173",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "971d8790d0001091ff10f65c575074073d837fa7",
+    "subject": "[rh:urllib] Avoid buffer copies when checking EOF (#17824)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u8be5 commit \u4ec5\u4f18\u5316 yt-dlp \u5185\u90e8 Python urllib \u54cd\u5e94\u5c42\u7684 EOF \u68c0\u6d4b\uff08\u7528 seek \u66ff\u4ee3 getbuffer\uff09\uff0c\u5c5e Python \u8fd0\u884c\u65f6\u6027\u80fd\u7ec6\u8282\uff0cmusic_demo \u4e3a Rust/Tauri \u9879\u76ee\uff0c\u4e0d\u4f9d\u8d56 yt-dlp \u8fd0\u884c\u65f6\uff0c\u4e0d\u6d89\u53ca\u6b64\u8def\u5f84\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u4efb\u4f55\u64cd\u4f5c\u3002"
+  },
+  {
+    "sha": "a27c7d406f6f1fb97a5940c078e06dda0367c539",
+    "subject": "[ie/facebook] Support browser impersonation (#18170)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002music_demo \u4e0d\u5305\u542b Facebook extractor\uff0c\u4ec5\u652f\u6301 YouTube/Bilibili/Audius\u3002",
+    "suggested_action": "\u65e0\u9700\u5904\u7406\uff0c\u8df3\u8fc7\u3002"
+  },
+  {
+    "sha": "c94b12cfca51865df354335706c0db0a7983e2c9",
+    "subject": "[rh:urllib] Simplify connection setup (#17816)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u6539\u52a8\u4ec5\u6d89\u53ca yt-dlp \u5185\u90e8 Python urllib \u7f51\u7edc\u5c42\u7684\u8fde\u63a5\u521b\u5efa\u903b\u8f91\u91cd\u6784\uff0c\u4e0e music_demo \u7684 Rust HTTP \u5ba2\u6237\u7aef\uff08reqwest \u7b49\uff09\u53ca YouTube/Bilibili extractor \u5b8c\u5168\u65e0\u5173\u3002",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "a93088192c70b7c3238d2c7a5f7d786d85aebe59",
+    "subject": "[rh:urllib] Preserve reasons in compressed responses (#17828)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u8be5\u6539\u52a8\u662f yt-dlp \u5185\u90e8 Python urllib \u7f51\u7edc\u5c42\u5bf9 brotli \u89e3\u538b\u540e\u4fdd\u7559 HTTP reason \u77ed\u8bed\u7684\u4fee\u590d\uff0c\u4e0e music_demo \u7684 Rust HTTP \u5ba2\u6237\u7aef\u53ca extractor \u903b\u8f91\u5b8c\u5168\u65e0\u5173\u3002",
+    "suggested_action": "\u65e0\u9700\u5904\u7406\uff0c\u8df3\u8fc7\u3002"
+  },
+  {
+    "sha": "f78716ab9804086ea2c24af78f898ed04c63e4e8",
+    "subject": "[rh:websockets] Fix connection context handling (#17793)",
+    "type": "T4",
+    "impact": "\u7eaf Python \u7f51\u7edc\u5c42 WebSocket \u8fde\u63a5\u7ba1\u7406\u4fee\u590d\uff08context manager \u751f\u547d\u5468\u671f\u3001SSL ctx \u63d0\u524d\u521b\u5efa\u30013xx \u91cd\u5b9a\u5411\u9519\u8bef\u6620\u5c04\uff09\u3002music_demo \u4e0d\u4f7f\u7528 WebSocket \u63d0\u53d6\uff0cYouTube/Bilibili/Audius \u5747\u4e3a HTTP \u7aef\u70b9\uff0c\u4e0d\u53d7\u5f71\u54cd\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c"
+  },
+  {
+    "sha": "5f19e76f436b515675957dcbf2dd66409e745fa3",
+    "subject": "[ie] Calculate aspect ratio for DASH formats using SAR (#17868)",
+    "type": "T4",
+    "impact": "\u5728 common.py \u7684 DASH \u89e3\u6790\u5faa\u73af\u4e2d\u4e3a video \u683c\u5f0f\u8865\u5145 aspect_ratio \u5b57\u6bb5\uff08width/height\uff0c\u53ef\u9009 SAR \u6821\u6b63\uff09\u3002music_demo \u662f\u97f3\u4e50\u64ad\u653e\u5668\uff0c\u63d0\u53d6\u7684\u662f YouTube/Bilibili \u7684\u97f3\u9891\u6d41\uff0c\u4e0d\u6d88\u8d39 DASH video \u683c\u5f0f\u7684 aspect_ratio \u5143\u6570\u636e\uff1b\u6211\u65b9 youtube/types.rs\u3001youtube/api.rs \u4e2d\u65e0\u5bf9\u5e94\u5b57\u6bb5\uff0cplayback \u5c42\u4e5f\u4e0d\u4f9d\u8d56\u8be5\u503c\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "80f64ae73acab71cfdc967e4b9c8cfe682abb394",
+    "subject": "[ie/ebay:live] Add extractor (#15932)",
+    "type": "T4",
+    "impact": "\u4e0a\u6e38\u65b0\u589e eBay Live \u76f4\u64ad extractor\uff08ebay.py + _extractors.py \u6ce8\u518c\uff09\uff0cmusic_demo \u4ec5\u652f\u6301 Audius/Bilibili/YouTube/WeChat\uff0c\u65e0 eBay \u76f8\u5173\u4ee3\u7801",
+    "suggested_action": "\u65e0\u9700\u5904\u7406\uff0c\u8df3\u8fc7"
+  },
+  {
+    "sha": "72a28cf0ef9e4d7a73af4baaa8c33fce63f6c3a5",
+    "subject": "[utils] `unified_timestamp`: Fix AM/PM and timezone parsing (#17854)",
+    "type": "T4",
+    "impact": "yt-dlp Python \u5de5\u5177\u51fd\u6570 unified_timestamp/extract_timezone \u7684 AM/PM \u4e0e\u65f6\u533a\u540d\u89e3\u6790\u4fee\u590d\uff1bmusic_demo \u4e3a Rust/Tauri \u81ea\u7814 extractor\uff0c\u4e0d\u8fd0\u884c\u65f6\u8c03\u7528 yt-dlp\uff0cRust \u4fa7\u65e0\u5bf9\u5e94 timestamp \u89e3\u6790\u5de5\u5177",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "38a11b23d70dd6fdf20a25f358e2fa89d0fc601e",
+    "subject": "[utils] `fix_xml_ampersands`: Fix numeric character references (#17842)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002fix_xml_ampersands \u662f yt-dlp Python \u5185\u90e8\u7684 XML \u5de5\u5177\u51fd\u6570\uff0cmusic_demo \u4e3a\u72ec\u7acb Rust/Tauri \u9879\u76ee\uff0c\u672a\u79fb\u690d\u8be5\u51fd\u6570\uff0c\u4e5f\u4e0d\u8fd0\u884c\u65f6\u8c03\u7528 yt-dlp\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "0e4dc0b04154d989a81845c4fb77b4eff7bf5c14",
+    "subject": "[utils] `js_to_json`: Fix line comment removal (#17845)",
+    "type": "T4",
+    "impact": "\u65e0\u76f4\u63a5\u5f71\u54cd\u3002\u8be5\u6539\u52a8\u662f yt-dlp Python \u7aef `js_to_json` \u5de5\u5177\u51fd\u6570\u7684\u6b63\u5219\u4fee\u590d\uff08\u652f\u6301 \\r\\n\u3001\\u2028\u3001\\u2029 \u7b49\u6362\u884c\u7b26\u4e0b\u7684\u884c\u6ce8\u91ca\u5265\u79bb\uff09\u3002music_demo \u662f Rust/Tauri \u81ea\u7814 extractor\uff0c\u4e0d\u8fd0\u884c\u65f6\u8c03\u7528 yt-dlp\uff0c\u4e5f\u4e0d\u590d\u7528\u5176 Python \u5de5\u5177\u51fd\u6570\u3002",
+    "suggested_action": "\u8df3\u8fc7\u3002\u82e5\u672a\u6765\u5728 Rust \u4fa7\u5b9e\u73b0\u7c7b\u4f3c JS-to-JSON \u89e3\u6790\uff08\u5f53\u524d youtube/api.rs \u76f4\u63a5\u7528 serde_json \u89e3\u6790 InnerTube \u54cd\u5e94\uff0c\u65e0\u9700 js_to_json\uff09\uff0c\u53ef\u53c2\u8003\u6b64\u6b63\u5219\u903b\u8f91\uff0c\u4f46\u5f53\u524d\u65e0\u6539\u52a8\u5fc5\u8981\u3002"
+  },
+  {
+    "sha": "cb97503d9222e4328f2dfd86e2bca1cb1d31c185",
+    "subject": "[ie] Consider byte ranges when deduplicating formats (#17923)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u6539\u52a8\u4f4d\u4e8e yt_dlp/extractor/common.py \u7684 _remove_duplicate_formats \u901a\u7528\u5de5\u5177\u65b9\u6cd5\uff0c\u4ec5\u5728 fragment \u578b\u683c\u5f0f\u5217\u8868\u4e2d\u53bb\u91cd\u65f6\u52a0\u5165 byte_range \u4f5c\u4e3a\u952e\u3002music_demo \u7684 YouTube/Bilibili/Audius extractor \u76f4\u63a5\u89e3\u6790 API \u8fd4\u56de\u7684\u683c\u5f0f\u5217\u8868\uff0c\u4e0d\u5b9e\u73b0 fragment \u53bb\u91cd\u903b\u8f91\uff0c\u4e5f\u65e0\u5bf9\u5e94 Rust \u4fa7\u4ee3\u7801\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "99629786d9e4dc7d7ebc77e9ec46d2a86b06864e",
+    "subject": "[ie/whowatch] Rework extractor (#17217)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002music_demo \u4ee3\u7801\u5e93\u4e2d\u6ca1\u6709 WhoWatch (whowatch.tv) extractor\uff0c\u4e0d\u6d89\u53ca\u6211\u65b9\u4efb\u4f55\u6587\u4ef6\u3002",
+    "suggested_action": "\u5ffd\u7565\u3002\u82e5\u672a\u6765\u8ba1\u5212\u65b0\u589e WhoWatch \u6765\u6e90\uff0c\u53ef\u53c2\u8003\u6b64 rework \u540e\u7684 API \u7ed3\u6784\uff08_API_BASE\u3001live_status \u679a\u4e3e\u3001archives vs live \u5206\u652f\uff09\uff0c\u4f46\u5f53\u524d\u65e0\u9700\u52a8\u4f5c\u3002"
+  },
+  {
+    "sha": "7cc9b9b5426bd979450dee120a0b7a8a8b39027f",
+    "subject": "[ie/niconico] Extract `heatmap` (#17512)",
+    "type": "T4",
+    "impact": "niconico extractor \u6539\u52a8\uff0cmusic_demo \u672a\u5b9e\u73b0 niconico \u6765\u6e90\uff0c\u65e0\u5bf9\u5e94\u6587\u4ef6",
+    "suggested_action": "\u5ffd\u7565"
+  },
+  {
+    "sha": "7b9efbd9a908c2fb4ea983bc5ebb69bcde9c3f35",
+    "subject": "[utils] Deprecate `encodeArgument` (#17621)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u6b64 commit \u4ec5\u5728 yt-dlp \u5185\u90e8\u79fb\u9664/\u5e9f\u5f03 Python \u5de5\u5177\u51fd\u6570 `encodeArgument`\uff08bytes\u2192str \u8f6c\u6362\uff09\uff0c\u6d89\u53ca downloader\uff08external.py, rtmp.py\uff09\u548c postprocessor\uff08ffmpeg.py, embedthumbnail.py\uff09\u7684\u8c03\u7528\u70b9\u3002music_demo \u81ea\u7814 Rust extractor\uff0c\u4e0d\u4f9d\u8d56 yt-dlp \u8fd0\u884c\u65f6\uff0c\u65e0\u5bf9\u5e94\u673a\u5236\u3002",
+    "suggested_action": "\u65e0\u9700\u5904\u7406\uff0c\u8df3\u8fc7\u3002"
+  },
+  {
+    "sha": "9370822e3be8bbc60961722f1e75a3781095eca4",
+    "subject": "[cleanup] Deprecate `compat_etree_fromstring` (#17625)",
+    "type": "T4",
+    "impact": "\u7eaf Python \u5185\u90e8\u91cd\u6784\uff1a\u5c06\u6240\u6709 compat_etree_fromstring \u8c03\u7528\u66ff\u6362\u4e3a\u6807\u51c6\u5e93 xml.etree.ElementTree.fromstring\u3002\u6d89\u53ca brightcove\u3001facebook\u3001faz\u3001odnoklassniki\u3001generic\u3001f4m downloader \u7b49 extractor\uff0c\u5747\u975e music_demo \u7684 YouTube/Bilibili/Audius \u63d0\u53d6\u5668\u3002\u65e0\u7aef\u70b9\u3001\u5e38\u91cf\u3001\u89e3\u6790\u903b\u8f91\u6216\u6d41\u9009\u62e9\u53d8\u66f4\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\u3002"
+  },
+  {
+    "sha": "c07411aa7533f96c5d7a31aeb16d92fdfc91022d",
+    "subject": "[utils] Deprecate `long_to_bytes` and `bytes_to_long` (#17630)",
+    "type": "T4",
+    "impact": "\u7eaf Python \u5185\u90e8\u5de5\u5177\u51fd\u6570\u91cd\u6784\uff08\u7528 int.from_bytes/to_bytes \u66ff\u4ee3\u81ea\u7814 helper\uff09\uff0c\u552f\u4e00\u8c03\u7528\u65b9\u662f adn.py\uff08\u975e\u6211\u65b9\u652f\u6301\u7684 extractor\uff09\u3002\u672a\u89e6\u53ca youtube/bilibili/audius \u4efb\u4f55\u6587\u4ef6\u3001\u5e38\u91cf\u6216\u7aef\u70b9\u3002\u6211\u65b9 Rust \u4ee3\u7801\u65e0\u5bf9\u5e94\u4f9d\u8d56\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "e53630e9d01d039537faadea6d40efe357330adc",
+    "subject": "[pp/ffmpeg] Fix `ffprobe` debug label (#17783)",
+    "type": "T4",
+    "impact": "\u7eaf postprocessor \u8c03\u8bd5\u6807\u7b7e\u4fee\u590d\uff08ffprobe vs ffmpeg \u7684 debug \u8f93\u51fa\u6587\u6848\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor\u3001client \u914d\u7f6e\u3001\u7aef\u70b9\u6216\u89e3\u6790\u903b\u8f91\u3002music_demo \u662f\u64ad\u653e\u5668\uff0c\u4e0d\u8fd0\u884c FFmpeg postprocessor\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "3b969ea45e84a929b81bb1ffaf5f553016af155e",
+    "subject": "[cleanup] Simplify exception reraising (#17810)",
+    "type": "T4",
+    "impact": "\u7eaf Python \u4ee3\u7801\u98ce\u683c\u6e05\u7406\uff1a\u5c06 `raise e` \u66ff\u6362\u4e3a\u88f8 `raise`\uff0c\u5e76\u5728 common.py \u4e2d\u5c06 `sys.exc_info()[2]` \u6539\u4e3a `e.__traceback__`\u3002\u6d89\u53ca adn/audius/common/rcti/trueid/_urllib \u7b49\u6587\u4ef6\uff0c\u4f46\u65e0\u8bed\u4e49\u53d8\u5316\uff0c\u65e0\u5e38\u91cf/\u7aef\u70b9/\u6b63\u5219/\u5b57\u6bb5\u7ed3\u6784\u6539\u52a8\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002Rust \u4fa7\u65e0\u5bf9\u5e94\u6a21\u5f0f\uff0c\u4e0d\u5f71\u54cd\u6211\u65b9\u4efb\u4f55\u6587\u4ef6\u3002"
+  },
+  {
+    "sha": "91171a9d1a749875078cfa20a68be790604da0f7",
+    "subject": "[utils] `random_user_agent`: Bump version range 151-157 => 152-158 (#18100)",
+    "type": "T4",
+    "impact": "yt_dlp \u5185\u90e8 networking \u5de5\u5177\u51fd\u6570\u7684 Chrome UA \u7248\u672c\u53f7\u8303\u56f4\u66f4\u65b0\uff0cmusic_demo \u5404 extractor\uff08youtube/bilibili/audius\uff09\u5747\u4f7f\u7528\u56fa\u5b9a client \u914d\u7f6e\uff08WEB_REMIX\u3001ANDROID_VR \u7b49\uff09\uff0c\u672a\u4f9d\u8d56\u968f\u673a UA \u673a\u5236",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\uff0c\u8df3\u8fc7"
+  },
+  {
+    "sha": "3345986010358b98f4f702db4ee530aa5d2fd9dc",
+    "subject": "[ci] Bump zizmorcore/zizmor-action v0.8.1 => v0.9.2 (#18098)",
+    "type": "T4",
+    "impact": "\u7eaf\u4e0a\u6e38 CI \u5de5\u4f5c\u6d41\u53d8\u66f4\uff08.github/workflows/ \u4e0b bump zizmor-action \u7248\u672c\uff09\uff0c\u4e0e music_demo \u7684 Rust \u4ee3\u7801\u3001extractor\u3001playback \u5747\u65e0\u5173",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "3a80322239eca1951de7d1aa39c507f8fbbaadaf",
+    "subject": "[ie] Fix parsing of ISM timestamp and duration (#17862)",
+    "type": "T4",
+    "impact": "ISM/Smooth Streaming manifest \u89e3\u6790\u903b\u8f91\uff08yt_dlp/extractor/common.py\uff09\uff0cmusic_demo \u4e0d\u4f7f\u7528 ISM manifest\uff0cYouTube \u8d70 Innertube API\uff0cBilibili/Audius \u5404\u6709\u72ec\u7acb\u89e3\u6790\u8def\u5f84",
+    "suggested_action": "\u65e0\u9700\u5904\u7406\uff0c\u8df3\u8fc7"
+  },
+  {
+    "sha": "356d300e44da7dbb3b5616cc5811103da71ac74b",
+    "subject": "[ie] Pass HTTP headers when checking formats (#17858)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u8be5\u6539\u52a8\u4f4d\u4e8e yt_dlp/extractor/common.py \u7684 _check_formats \u65b9\u6cd5\uff0c\u4ec5\u5728\u683c\u5f0f URL \u6709\u6548\u6027\u63a2\u6d4b\u65f6\u9644\u5e26\u8be5\u683c\u5f0f\u81ea\u5e26\u7684 http_headers\u3002music_demo \u7684 Rust extractor\uff08youtube/player.rs\u3001youtube/api.rs\uff09\u81ea\u884c\u7ba1\u7406\u683c\u5f0f\u9009\u62e9\u4e0e URL \u6784\u9020\uff0c\u4e0d\u4f9d\u8d56 yt-dlp \u7684 common.py \u5185\u90e8\u6821\u9a8c\u903b\u8f91\uff0c\u65e0\u9700\u540c\u6b65\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u6539\u52a8 src-tauri/src/ \u4e0b\u4efb\u4f55\u6587\u4ef6\u3002"
+  },
+  {
+    "sha": "573de1547027bf2d432729b7152032a4fd804537",
+    "subject": "[utils] `PagedList`: Fix empty slices (#17843)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002yt-dlp \u5185\u90e8 PagedList \u5de5\u5177\u7c7b\u7684\u7a7a\u5207\u7247\u8fb9\u754c\u4fee\u590d\uff0cmusic_demo \u4e3a Rust \u81ea\u7814 extractor\uff0c\u4e0d\u5b58\u5728\u5bf9\u5e94 PagedList \u673a\u5236\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "0dfab12e758d0b5a72f781b0def3870b6eb90d89",
+    "subject": "[utils] `xpath_element`: Fix empty XPath list errors (#17841)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u8fd9\u662f yt-dlp Python \u5de5\u5177\u51fd\u6570 xpath_element \u7684\u7a7a\u5217\u8868\u8fb9\u754c\u4fee\u590d\uff08\u521d\u59cb\u5316 n=None\uff09\uff0cmusic_demo \u4e3a Rust \u81ea\u7814 extractor\uff0c\u4e0d\u4f9d\u8d56\u8be5 Python \u5de5\u5177\uff0c\u65e0\u5bf9\u5e94\u4ee3\u7801\u9700\u540c\u6b65\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "e59e80adb4ed1662b182d81858b734e19fe22918",
+    "subject": "[utils] `LenientJSONDecoder`: Fix error reporting (#17840)",
+    "type": "T4",
+    "impact": "\u7eaf Python \u5de5\u5177\u7c7b LenientJSONDecoder \u7684\u5f02\u5e38\u6d88\u606f\u4fee\u590d\uff08\u7528 e.doc \u66ff\u4ee3 s\u3001\u9632\u8d1f\u7d22\u5f15\uff09\uff0c\u4e0d\u6d89\u53ca\u7aef\u70b9\u3001client \u914d\u7f6e\u3001\u89e3\u6790\u8def\u5f84\u6216\u65b0\u7ad9\u70b9\uff0cmusic_demo \u65e0\u5bf9\u5e94 Rust \u7ed3\u6784\u3002",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u540c\u6b65\u3002"
+  },
+  {
+    "sha": "5c5fdc15fae8003466ec2e863474f098b8b68b9d",
+    "subject": "[ci] Cleanup (#18155)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u6539\u52a8\u4ec5\u6d89\u53ca\u4e0a\u6e38 .github/workflows/ CI \u914d\u7f6e\uff08\u5206\u652f\u8fc7\u6ee4\u3001Python \u7248\u672c\u77e9\u9635\u88c1\u526a\uff09\u548c test/test_jsc/test_ejs_integration.py \u6d4b\u8bd5\u7528\u4f8b\u589e\u5220\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u6e90\u7801\u3001client \u914d\u7f6e\u5e38\u91cf\u6216\u89e3\u6790\u903b\u8f91\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u540c\u6b65\u3002"
+  },
+  {
+    "sha": "7793ef4fa16aa8b8e895f5319eabe3be53e1a6bc",
+    "subject": "[ci] Remove CodeQL (#18105)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u8be5 commit \u4ec5\u5220\u9664\u4e86 yt-dlp \u4ed3\u5e93\u4e2d .github/workflows/codeql.yml\uff08CI \u5b89\u5168\u626b\u63cf\u5de5\u4f5c\u6d41\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor\u3001API \u7aef\u70b9\u3001client \u914d\u7f6e\u6216\u89e3\u6790\u903b\u8f91\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u4efb\u4f55\u64cd\u4f5c\u3002"
+  },
+  {
+    "sha": "d305c58e7209b36465811551ee2fa0c5ff9ca669",
+    "subject": "[build] Downgrade PyInstaller to 6.22.0 for win32 (#18158)",
+    "type": "T4",
+    "impact": "\u7eaf yt-dlp Python \u9879\u76ee\u7684 CI \u6253\u5305\u53d8\u66f4\uff1a.github/workflows/build.yml \u589e\u52a0 Python 3.14 matrix \u9879\uff1bwin-x86-pyinstaller.txt \u5c06 PyInstaller \u4ece 6.22.3 \u964d\u7ea7\u5230 6.22.0\u3002music_demo \u4e3a Rust/Tauri \u5e94\u7528\uff0c\u4e0d\u4f9d\u8d56 PyInstaller\u3001\u4e0d\u8fd0\u884c Python\uff0c\u65e0\u4efb\u4f55\u6587\u4ef6\u53d7\u5f71\u54cd\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\uff0c\u8df3\u8fc7\u3002"
+  },
+  {
+    "sha": "da452a569fb3d04091468d920f9b9e68512e0373",
+    "subject": "[utils] `remove_dot_segments`: Fix missing leading slashes (#17937)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u8fd9\u662f yt-dlp \u5185\u90e8 networking \u5de5\u5177\u51fd\u6570 remove_dot_segments / normalize_url \u7684 bug \u4fee\u590d\uff08RFC 3986 dot-segment \u89e3\u6790 + file:// URL \u8fb9\u7f18\u60c5\u51b5\uff09\uff0cmusic_demo \u7684 Rust extractor \u4e2d\u65e0\u5bf9\u5e94 URL \u5f52\u4e00\u5316\u5de5\u5177\uff0c\u4e14\u6240\u6709\u6211\u65b9\u7aef\u70b9\u5747\u4e3a HTTPS API\uff0c\u4e0d\u6d89\u53ca file:// \u6216 dot-segment \u8def\u5f84\u89e3\u6790\u3002",
+    "suggested_action": "skip\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "6f73a8d1664a58cdef8c25f01ffb5ab9cf730408",
+    "subject": "Release 2026.11.23",
+    "type": "T4",
+    "impact": "\u7eaf release/meta commit\uff1a\u4ec5\u66f4\u65b0\u7248\u672c\u53f7\u3001changelog\u3001\u8d21\u732e\u8005\u5217\u8868\u3001supportedsites.md\u3002diff \u4e2d\u65e0 YouTube extractor \u5b9e\u9645\u4ee3\u7801\u53d8\u66f4\uff08changelog \u4e2d\u5217\u51fa\u7684 youtube \u6539\u52a8\u662f\u5f15\u7528\u5176\u4ed6 commit\uff0c\u975e\u672c diff \u5185\u5bb9\uff09",
+    "suggested_action": "\u8df3\u8fc7\u3002\u82e5\u9700\u8ddf\u8fdb changelog \u4e2d\u63d0\u5230\u7684 YouTube \u6539\u52a8\uff08ios_producer client\u3001STS workaround\u3001web \u79fb\u9664\u9ed8\u8ba4 clients\u3001tv player_js_variant \u7b49\uff09\uff0c\u5e94\u9010\u4e2a\u67e5\u770b\u88ab\u5f15\u7528\u7684\u72ec\u7acb commit\uff087940e14\u3001b2e6bb0\u30016859de8\u3001fa9a871 \u7b49\uff09"
+  },
+  {
+    "sha": "696c0673e9e06bf50514a11e6796644771ce330e",
+    "subject": "[cleanup] Misc (#18097)",
+    "type": "T4",
+    "impact": "\u4ec5\u4fee\u6539 CONTRIBUTING.md\uff08\u8d21\u732e\u8005\u653f\u7b56\u6587\u6863\uff09\uff0c\u65e0\u4efb\u4f55\u4ee3\u7801/\u5e38\u91cf/\u7aef\u70b9\u53d8\u66f4",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u540c\u6b65"
+  },
+  {
+    "sha": "3b737b81cf0a8b47653fe3efe3f740fbe047122f",
+    "subject": "[ie/duoplay] Fix extractor (#18119)",
+    "type": "T4",
+    "impact": "\u65e0\u3002duoplay.ee\uff08\u7231\u6c99\u5c3c\u4e9a\u6d41\u5a92\u4f53\uff09\u4e0d\u5728\u6211\u65b9 extractor \u8303\u56f4\u5185\uff0c\u6211\u65b9\u4ec5\u652f\u6301 youtube / bilibili / audius\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "6859de80b726cef78a96457429479631f3f62cb9",
+    "subject": "[ie/youtube] Temporarily remove `web` from default clients (#18131)",
+    "type": "T1",
+    "impact": "youtube/api.rs \u4e2d WEB_REMIX\uff08\u2248\u4e0a\u6e38 web/web_music\uff09\u88ab\u4ece\u9ed8\u8ba4\u5ba2\u6237\u7aef\u5217\u8868\u79fb\u9664\uff0c\u6211\u65b9\u82e5\u6309\u9ed8\u8ba4\u987a\u5e8f\u9009\u53d6 Innertube client\uff0c\u9700\u540c\u6b65\u8df3\u8fc7 WEB_REMIX\uff0c\u6539\u8d70 tv_samsung / visionos \u5bf9\u5e94\u7684\u5ba2\u6237\u7aef",
+    "suggested_action": "\u5728 youtube/api.rs \u7684\u9ed8\u8ba4\u5ba2\u6237\u7aef\u9009\u62e9\u903b\u8f91\u4e2d\u4e34\u65f6\u5c06 WEB_REMIX \u4ece\u9ed8\u8ba4\u5217\u8868\u79fb\u9664\uff08\u6216\u964d\u4e3a fallback \u672b\u4f4d\uff09\uff0c\u6807\u6ce8 TODO \u5f85\u4e0a\u6e38\u6062\u590d\u540e\u56de\u6eda\uff1b\u82e5\u6211\u65b9\u5f53\u524d\u4ec5\u7528 WEB_REMIX \u5355\u4e00 client\uff0c\u9700\u786e\u8ba4 tv_samsung \u5bf9\u5e94\u7aef\u70b9\u662f\u5426\u53ef\u7528\u5e76\u8865\u5145",
+    "translated": true
+  },
+  {
+    "sha": "f31e4c27a1c98cf57ef8e41b080cc202422c049e",
+    "subject": "[ie/youtube] Make STS workaround effective for `web` client (#18129)",
+    "type": "T2",
+    "impact": "youtube/player.rs / youtube/api.rs \u2014 \u4e0a\u6e38\u5f3a\u5236 web client \u8df3\u8fc7 webpage \u7684 player_response\uff0c\u6539\u4e3a\u4f9d\u8d56 Innertube API \u83b7\u53d6\u6d41\u4fe1\u606f\uff08STS \u8def\u5f84\uff09\u3002\u6211\u65b9 youtube/api.rs \u5df2\u4f7f\u7528 Innertube \u7aef\u70b9 (youtubei/v1/player)\uff0c\u65b9\u5411\u4e00\u81f4\uff0c\u65e0\u76f4\u63a5\u4ee3\u7801\u53d8\u66f4\u9700\u6c42\u3002",
+    "suggested_action": "\u65e0\u9700\u6539\u52a8\u3002\u786e\u8ba4\u6211\u65b9 youtube/player.rs \u4e0d\u4f9d\u8d56 webpage \u6293\u53d6\u7684 player_response \u5b57\u6bb5\uff1b\u82e5\u5b58\u5728\u8be5\u56de\u9000\u903b\u8f91\uff0c\u6807\u8bb0\u4e3a deprecated\u3002\u6b64 commit \u5c5e\u4e34\u65f6 workaround\uff08TODO \u6ce8\u660e tcl \u53d8\u4f53\u672a\u89e3\u51b3\uff09\uff0c\u540e\u7eed\u82e5\u4e0a\u6e38\u79fb\u9664\u8be5\u884c\u9700\u518d\u8bc4\u4f30\u3002",
+    "skip": true,
+    "reason": "T2 \u903b\u8f91\u7ea7\u6539\u52a8\uff08\u7b7e\u540d/PO token/\u89e3\u6790\u8def\u5f84\uff09\uff0c\u9700\u4eba\u5de5\u9002\u914d\uff1b\u89c1 impact \u63cf\u8ff0"
+  },
+  {
+    "sha": "b2e6bb0dd4ebbe7962389ba911455496d44f36c5",
+    "subject": "[ie/youtube] Apply temporary STS workaround (#18126)",
+    "type": "T4",
+    "impact": "\u65e0\u76f4\u63a5\u5f71\u54cd\u3002\u8be5\u6539\u52a8\u662f yt-dlp \u5185\u90e8\u9488\u5bf9 tv_downgraded \u53d8\u4f53\u7684\u4e34\u65f6 STS \u622a\u65ad\uff08\u53d6\u524d5\u4f4d\uff09\uff0c\u660e\u786e\u6807\u6ce8\u4e3a TODO \u9700\u56de\u9000\uff0c\u975e\u534f\u8bae/\u7aef\u70b9\u53d8\u66f4\u3002\u6211\u65b9 WEB_REMIX / ANDROID_VR \u5ba2\u6237\u7aef\u4e0d\u6d89\u53ca\u8be5\u53d8\u4f53\uff0c\u4e14\u6211\u65b9 Rust \u7b7e\u540d\u89e3\u7801\u8def\u5f84\u72ec\u7acb\u5b9e\u73b0\uff0c\u4e0d\u4f9d\u8d56 ytcfg.STS \u7684 Python \u4fa7\u622a\u65ad\u903b\u8f91\u3002",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\u3002\u82e5\u540e\u7eed\u4e0a\u6e38\u6b63\u5f0f rework STS/variant \u5904\u7406\u5e76\u7a33\u5b9a\u4e3a\u534f\u8bae\u53d8\u66f4\uff0c\u5c4a\u65f6\u518d\u8bc4\u4f30\u6211\u65b9 youtube/api.rs \u7b7e\u540d\u89e3\u7801\u662f\u5426\u9700\u8ddf\u8fdb\u3002"
+  },
+  {
+    "sha": "fa9a87158bc6c1b8ec3e720fcb1c41e1ba62055d",
+    "subject": "[ie/youtube] Use `tv` as default `player_js_variant` (#18124)",
+    "type": "T4",
+    "impact": "\u4e0a\u6e38\u5c06 n/sig deciphering \u9ed8\u8ba4 player JS \u53d8\u4f53\u4ece `main` \u6539\u4e3a `tv`\u3002\u6211\u65b9 code map \u4e2d youtube/ \u4e0b\u65e0 player_js_variant \u5e38\u91cf\u6216\u76f8\u5173 JS \u89e3\u5bc6\u7ba1\u7ebf\uff1byoutube/api.rs \u8d70 InnerTube API\uff08youtubei/v1/player\uff09\uff0c\u683c\u5f0f\u89e3\u6790\u4e0d\u4f9d\u8d56 yt-dlp \u7684 JS \u53d8\u4f53\u9009\u62e9\u3002",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\u3002\u82e5\u540e\u7eed\u6211\u65b9\u5f15\u5165 n/sig deciphering \u6a21\u5757\uff0c\u518d\u5bf9\u9f50\u9ed8\u8ba4\u53d8\u4f53\u4e3a `tv`\u3002"
+  },
+  {
+    "sha": "1507b26936b46d8613b3df197184a1fa1530afac",
+    "subject": "[utils] `find_xpath_attr`: Support quotes in attribute values (#17857)",
+    "type": "T4",
+    "impact": "\u7eaf Python \u5185\u90e8\u5de5\u5177\u51fd\u6570\uff08XPath \u5c5e\u6027\u67e5\u627e\uff09\u7684 bugfix\uff0cmusic_demo \u4e3a\u72ec\u7acb Rust \u9879\u76ee\uff0c\u4e0d\u4f9d\u8d56 yt-dlp \u8fd0\u884c\u65f6\uff0c\u4e0d\u53d7\u5f71\u54cd",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\uff0c\u5ffd\u7565"
+  },
+  {
+    "sha": "4b91f5d702ca592fe25ff7047b082320b76b1166",
+    "subject": "[ie/twitter] Rework broadcast extraction (#18111)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u672c commit \u4ec5\u6539\u52a8 Twitter/X \u548c Periscope extractor\uff08\u5220\u9664 periscope.py\u3001\u91cd\u5199 TwitterBroadcastIE \u6539\u7528 GraphQL\u3001\u65b0\u589e TwitterEventIE\uff09\u3002music_demo \u4e0d\u652f\u6301 Twitter/X \u6216 Periscope \u4f5c\u4e3a\u97f3\u6e90\uff0c\u6211\u65b9\u4ee3\u7801\u65e0\u5bf9\u5e94\u6a21\u5757\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\uff0c\u8df3\u8fc7\u3002"
+  },
+  {
+    "sha": "a38fc9a11f9dc519964ea710225ec1944c6444e0",
+    "subject": "[ie/facebook] Improve error messages (#18083)",
+    "type": "T4",
+    "impact": "\u4ec5\u6d89\u53ca yt_dlp/extractor/facebook.py \u7684 Facebook \u89e3\u6790\u5668\u9519\u8bef\u63d0\u793a\u6587\u6848\u6539\u8fdb\uff1bmusic_demo \u65e0 Facebook extractor\uff0c\u4e0d\u53d7\u5f71\u54cd\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "0107be4416b40ee00b56d9dfc926652651158aeb",
+    "subject": "[ie/drtv] Fix timestamp extraction (#15525)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u6539\u52a8\u4ec5\u6d89\u53ca yt_dlp/extractor/drtv.py\uff08\u4e39\u9ea6\u7535\u89c6\u53f0 DRTV extractor\uff09\uff0cmusic_demo \u672a\u5b9e\u73b0\u8be5\u6765\u6e90\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "bd9f2b8779ed5d791c04f9f69584b006e784b527",
+    "subject": "[ie/drtv] Fix extractor (#17980)",
+    "type": "T4",
+    "impact": "\u65e0\u3002drtv.py \u662f\u4e39\u9ea6 DR TV \u63d0\u53d6\u5668\uff0cmusic_demo \u672a\u5b9e\u73b0\u8be5\u7ad9\u70b9",
+    "suggested_action": "\u8df3\u8fc7"
+  },
+  {
+    "sha": "79a40f7ba122c78dcf7e9f6ba7f01d5afe49870d",
+    "subject": "[ie/thechosen] Support URLs with non-numeric IDs (#18109)",
+    "type": "T4",
+    "impact": "\u65e0\u5173\uff1aTheChosen TV \u662f\u72ec\u7acb\u7ad9\u70b9\uff0cmusic_demo \u672a\u5b9e\u73b0\u8be5 extractor\uff08\u4ee3\u7801\u5730\u56fe\u4e2d\u65e0 thechosen \u6a21\u5757\uff09",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "38a5fb16d142bcd8f051af003f8e1fd0c7078620",
+    "subject": "[ie/servus] Fix extractor (#17768)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u8be5 commit \u4ec5\u4fee\u6539 servus.py\uff08Servus TV \u7ad9\u70b9 extractor\uff09\uff0cmusic_demo \u4e0d\u652f\u6301 servus \u6765\u6e90\uff0c\u65e0\u5bf9\u5e94 Rust \u6587\u4ef6\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "91361cca6ed4313d4ff5516cf150512da6209ba2",
+    "subject": "[ie/la7play.it] Fix extractor (#17978)",
+    "type": "T4",
+    "impact": "la7play.it\uff08\u610f\u5927\u5229 LA7 \u7535\u89c6\u53f0\uff09extractor \u91cd\u5199\uff0c\u4e0e music_demo \u65e0\u5173",
+    "suggested_action": "\u8df3\u8fc7"
+  },
+  {
+    "sha": "28b379d666051e795cbb663adac85179d5ce81f7",
+    "subject": "[docs] Add student project policy (#18093)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u4fee\u6539\u4e0a\u6e38 .github/PULL_REQUEST_TEMPLATE.md \u548c CONTRIBUTING.md\uff0c\u5c5e\u6587\u6863/\u8d21\u732e\u653f\u7b56\u53d8\u66f4\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u4ee3\u7801\u3001\u5e38\u91cf\u3001\u7aef\u70b9\u6216\u89e3\u6790\u903b\u8f91\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "4adbf698d9a7d79d67a7d11669d04efde3722951",
+    "subject": "[docs] Add new site support policy (#18086)",
+    "type": "T4",
+    "impact": "\u7eaf\u6587\u6863/\u653f\u7b56\u53d8\u66f4\uff1a\u4e0a\u6e38 CONTRIBUTING.md \u65b0\u589e\u7ad9\u70b9\u652f\u6301\u51c6\u5165\u7b56\u7565\u3001issue \u6a21\u677f\u91cd\u7f16\u53f7\u3001Makefile \u6a21\u677f\u8def\u5f84\u66f4\u65b0\u3002\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u4ee3\u7801\u3001\u5e38\u91cf\u3001\u7aef\u70b9\u6216\u89e3\u6790\u903b\u8f91\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "7940e14e3fdda9b6030053bc5800060e0e416ce1",
+    "subject": "[ie/youtube] Add `ios_producer` player client (#17866)",
+    "type": "T2",
+    "impact": "youtube/api.rs \u9700\u65b0\u589e ios_producer \u5ba2\u6237\u7aef\u5e38\u91cf\uff08clientName=IOS_PRODUCER, clientVersion=0.147.945, clientNum=92, \u65e0\u9700 po_token, \u65e0\u9700 JS player\uff09\uff1bplayer.rs \u4e2d fallback \u903b\u8f91\u53d8\u66f4\uff1amade-for-kids \u89c6\u9891\u5728 android_vr/visionos \u5931\u8d25\u65f6\uff0c\u4e0d\u518d\u4ec5\u4f9d\u8d56 JS runtime \u5224\u65ad\u662f\u5426\u8ffd\u52a0 web_embedded\uff0c\u800c\u662f\u62c6\u5206\u4e3a\u4e24\u6761\u8def\u5f84\u2014\u2014\u6709 JS \u65f6\u8ffd\u52a0 web_embedded\uff0c\u672a\u767b\u5f55\u65f6\u8ffd\u52a0 ios_producer",
+    "suggested_action": "1) \u5728 api.rs \u7684 INNERTUBE_CLIENTS \u7b49\u4ef7\u7ed3\u6784\u4f53/\u5e38\u91cf\u4e2d\u65b0\u589e IOS_PRODUCER \u6761\u76ee\uff08\u7eaf\u6570\u636e T1 \u90e8\u5206\u53ef\u76f4\u63a5\u642c\u8fd0\uff09\uff1b2) \u5728 player.rs \u7684 fallback \u5ba2\u6237\u7aef\u9009\u62e9\u903b\u8f91\u4e2d\uff0c\u5c06\u539f\u5148 android_vr/visionos \u5931\u8d25\u540e\u7684\u5355\u6761\u4ef6\u5206\u652f\u6539\u4e3a\uff1aif js_available { push web_embedded }; if !authenticated { push ios_producer }\uff1b3) \u786e\u8ba4 ios_producer \u65e0\u9700 po_token\uff08\u4e0a\u6e38\u672a\u8bbe PO_TOKEN_POLICY\uff09\uff0c\u7b80\u5316\u6d41\u9009\u62e9\u903b\u8f91",
+    "skip": true,
+    "reason": "T2 \u903b\u8f91\u7ea7\u6539\u52a8\uff08\u7b7e\u540d/PO token/\u89e3\u6790\u8def\u5f84\uff09\uff0c\u9700\u4eba\u5de5\u9002\u914d\uff1b\u89c1 impact \u63cf\u8ff0"
+  },
+  {
+    "sha": "f66c9c725ee92c3fc1853ac301ebfb4f40e1bee8",
+    "subject": "[ie/youtube] Fix live adaptive formats with `dashy` extractor-arg (#18092)",
+    "type": "T4",
+    "impact": "\u8be5\u6539\u52a8\u4f4d\u4e8e yt_dlp/extractor/youtube/_video.py\uff0c\u4fee\u590d\u7684\u662f\u89c6\u9891 dashy \u63d0\u53d6\u53c2\u6570\u4e0b live adaptive https \u683c\u5f0f\u7684 chunk_size/protocol \u5904\u7406\u903b\u8f91\uff08is_from_start \u65f6\u8df3\u8fc7 dashy \u8f6c\u6362\uff09\u3002music_demo \u662f\u97f3\u4e50\u64ad\u653e\u5668\uff0cYouTube \u4fa7\u53ea\u8d70\u97f3\u9891\u6d41 URL \u89e3\u6790\uff08youtube/player.rs\u3001youtube/search.rs\uff09\uff0c\u4e0d\u6d89\u53ca\u89c6\u9891 adaptive \u5206\u7247\u6216 dashy \u534f\u8bae\uff0c\u4e0e\u672c\u6539\u52a8\u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "49b0a3fc79cc2a430abc7880855906346484685d",
+    "subject": "[ie/arte] Fix subtitles extraction (#17675)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4fee\u6539\u7684\u662f yt_dlp \u7684 arte.tv extractor \u5b57\u5e55 URL \u5339\u914d\u903b\u8f91\uff0cmusic_demo \u4e0d\u542b arte extractor\uff0c\u4e5f\u4e0d\u6d89\u53ca\u8be5\u7ad9\u70b9\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "01c58db00f12855d2f6ac809c7120eb81bb215f7",
+    "subject": "[ie/screenrec] Fix extractor (#18087)",
+    "type": "T4",
+    "impact": "\u65e0\u3002ScreenRec \u7ad9\u70b9\u63d0\u53d6\u5668\u4fee\u590d\uff0cmusic_demo \u672a\u5b9e\u73b0\u8be5\u6765\u6e90\uff0c\u4e0d\u6d89\u53ca\u6211\u65b9\u4efb\u4f55\u6587\u4ef6\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u64cd\u4f5c\u3002"
+  },
+  {
+    "sha": "2d596f4882a2d6e6414836bccd9fd3fb1e1534a2",
+    "subject": "[docs] Add third party license for c-ares (#18075)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u5728\u4e0a\u6e38 THIRD_PARTY_LICENSES.txt \u548c devscripts \u811a\u672c\u4e2d\u65b0\u589e c-ares \u8bb8\u53ef\u8bc1\u6761\u76ee\uff0c\u4e0d\u6d89\u53ca extractor/playback \u4ee3\u7801\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "e6275c2b72fe178d54c490c9d775097aa8184457",
+    "subject": "[ie/twitter:spaces] Fix extractor (#17962)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002music_demo \u4e0d\u5305\u542b Twitter extractor\uff0c\u4ec5\u652f\u6301 youtube/bilibili/audius\uff0c\u6b64 commit \u4fee\u6539 yt_dlp/extractor/twitter.py \u4e2d Twitter Spaces \u7684 URL \u6b63\u5219\u3001GraphQL API hash \u53ca metadata \u89e3\u6790\u8def\u5f84\uff0c\u4e0e\u6211\u65b9\u4ee3\u7801\u65e0\u5173\u3002",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1\u6216\u9002\u914d\u3002"
+  },
+  {
+    "sha": "8f9e23a47eb68816a639096aecfb9d802f83c0a5",
+    "subject": "[ie/facebook] Detect age-restricted content (#18055)",
+    "type": "T4",
+    "impact": "facebook extractor \u6539\u52a8\uff0cmusic_demo \u65e0 facebook \u6765\u6e90\uff08\u4ec5 youtube/bilibili/audius\uff09\uff0c\u4e0d\u6d89\u53ca",
+    "suggested_action": "\u5ffd\u7565"
+  },
+  {
+    "sha": "5aecc65a2a579e5b872e221fd922aca39142e6b9",
+    "subject": "[ie/youtube] Improve `post_live` status information (#18063)",
+    "type": "T4",
+    "impact": "\u7eaf\u65e5\u5fd7\u6d88\u606f\u6539\u8fdb\uff1a\u5c06 write_debug \u5347\u7ea7\u4e3a to_screen \u5e76\u6269\u5145\u6587\u6848\uff0c\u4e0d\u6d89\u53ca\u5e38\u91cf\u3001\u89e3\u6790\u903b\u8f91\u3001\u7aef\u70b9\u6216\u683c\u5f0f\u9009\u62e9\u3002music_demo \u65e0\u5bf9\u5e94 post_live \u65e5\u5fd7\u673a\u5236\u9700\u8981\u540c\u6b65\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c"
+  },
+  {
+    "sha": "d432ab87485473de88f31c696c17815fb2983269",
+    "subject": "[utils] `random_user_agent`: Bump version range 145-151 => 151-157 (#17930)",
+    "type": "T4",
+    "impact": "yt-dlp \u5185\u90e8 utils/networking.py \u7684 random_user_agent() \u5de5\u5177\u51fd\u6570\uff0c\u4ec5\u66f4\u65b0 Chrome \u4e3b\u7248\u672c\u53f7\u968f\u673a\u533a\u95f4 (151\u2192157)\u3002music_demo \u7684 Rust YouTube extractor \u65e0\u5bf9\u5e94 random_user_agent \u673a\u5236\uff0cUA \u5728 HTTP client \u5c42\u56fa\u5b9a\u914d\u7f6e\uff0c\u4e0d\u53d7\u6b64\u53d8\u66f4\u5f71\u54cd\u3002",
+    "suggested_action": "\u65e0\u9700\u5904\u7406"
+  },
+  {
+    "sha": "f38fb253b8ba05fdc64f771ed86c31f3bee58234",
+    "subject": "[build] Bump pyinstaller 6.22.0 => 6.22.3 (#18067)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u66f4\u65b0 yt-dlp \u81ea\u8eab Python \u6253\u5305\u5de5\u5177 pyinstaller \u7684\u7248\u672c\u4e0e\u54c8\u5e0c\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u903b\u8f91\u3001\u7aef\u70b9\u3001client \u914d\u7f6e\u6216\u89e3\u6790\u7ed3\u6784\u3002music_demo \u4e3a Rust/Tauri \u9879\u76ee\uff0c\u4e0d\u8fd0\u884c\u65f6\u8c03\u7528 yt-dlp\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "9cd944f345d124640e1c48e4c652751418cbd140",
+    "subject": "[build] Update 9 dependencies (#18065)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u66f4\u65b0 yt-dlp bundle/requirements/ \u4e0b\u7684 Python \u4f9d\u8d56\u7248\u672c\uff08pycryptodomex\u3001websockets\u3001ruff\u3001virtualenv \u7b49\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u903b\u8f91\u3001client \u914d\u7f6e\u6216\u7aef\u70b9\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c"
+  },
+  {
+    "sha": "c8dfd5776d43410d16d0177864f892272dbec9a6",
+    "subject": "[ci] Update 2 actions in 2 workflows (#17991)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u4ec5\u66f4\u65b0 .github/workflows \u4e0b CodeQL (v4.39.1\u2192v4.39.3) \u548c zizmor (v0.8.0\u2192v0.8.1) \u7684 action \u7248\u672c\uff0c\u5c5e CI \u7ef4\u62a4\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor/player/search \u903b\u8f91\u3002",
+    "suggested_action": "skip \u2014 \u7eaf CI \u52a8\u4f5c\u7248\u672c\u66f4\u65b0\uff0c\u4e0e\u6211\u65b9\u4ee3\u7801\u65e0\u5173\uff1b\u4e14 .github/ \u76ee\u5f55\u7981\u6b62\u6539\u52a8\u3002"
+  },
+  {
+    "sha": "fcfd814ffac6e3c1976ff7c6065386dcfea9f515",
+    "subject": "[ie/youtube] Do not truncate post-live streams (#18059)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u6539\u52a8\u4f4d\u4e8e yt-dlp \u5185\u90e8 live/post-live stream \u7684 DASH \u5206\u6bb5\u4e0b\u8f7d\u903b\u8f91\uff08last_seq \u504f\u79fb\uff09\uff0cmusic_demo \u7684 youtube/player.rs \u4ec5\u901a\u8fc7 player API \u89e3\u6790\u64ad\u653e URL \u4ea4\u7ed9\u7cfb\u7edf\u64ad\u653e\u5668\uff0c\u4e0d\u5b9e\u73b0\u5206\u6bb5\u76f4\u64ad\u4e0b\u8f7d\u3002",
+    "suggested_action": "\u65e0\u9700\u5904\u7406"
+  },
+  {
+    "sha": "6c6d09761a0368c19da5795fff4fe4b4276209a4",
+    "subject": "[ie/youtube] Fix post-live fragment generation (#18058)",
+    "type": "T4",
+    "impact": "post-live \u89c6\u9891 fragment \u751f\u6210\u8def\u5f84\u4e2d HEAD \u8bf7\u6c42 5xx \u65f6\u4ecd\u4fdd\u7559 X-Head-Seqnum \u5934\u7684\u8fb9\u7f18\u4fee\u590d\uff1bmusic_demo \u4f5c\u4e3a\u97f3\u4e50\u64ad\u653e\u5668\u4e0d\u6d89\u53ca post-live fragment \u4e0b\u8f7d\u6d41\u7a0b",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\uff0c\u8df3\u8fc7"
+  },
+  {
+    "sha": "ee2559128c7ddc471de5aeaa584a9a4ae6836ec3",
+    "subject": "[ie/youtube] Fix `web_embedded` client policies and deprioritize (#18051)",
+    "type": "T4",
+    "impact": "\u6539\u52a8\u96c6\u4e2d\u5728 web_embedded \u5ba2\u6237\u7aef\uff1a(1) \u4e3a\u5176\u6ce8\u5165 WEB_PO_TOKEN_POLICIES\uff08PO token \u7b56\u7565\uff09\uff0c(2) \u5c06\u9ed8\u8ba4\u8ba4\u8bc1\u5ba2\u6237\u7aef\u4f18\u5148\u7ea7\u4ece (web_embedded, tv_samsung, web) \u8c03\u6574\u4e3a (tv_samsung, web_embedded, web)\u3002\u6211\u65b9 Rust \u4ee3\u7801\u4ec5\u4f7f\u7528 web_music (WEB_REMIX) \u548c android_vr (ANDROID_VR) \u4e24\u4e2a\u5ba2\u6237\u7aef\uff0c\u4e0d\u5b9e\u73b0 yt-dlp \u7684\u591a\u5ba2\u6237\u7aef\u4f18\u5148\u7ea7\u94fe\uff0cweb_embedded \u7684\u7b56\u7565\u53d8\u66f4\u4e0d\u89e6\u53ca\u6211\u65b9\u5e38\u91cf\u6216\u7aef\u70b9\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\u3002\u82e5\u672a\u6765\u8003\u8651\u652f\u6301 web_embedded \u4f5c\u4e3a fallback\uff0c\u518d\u5173\u6ce8\u5176 PO token \u7b56\u7565\u914d\u7f6e\u3002"
+  },
+  {
+    "sha": "412e7f0a4b0588fe884a02b344ac66a06538475b",
+    "subject": "[build] Update 10 dependencies (#17990)",
+    "type": "T4",
+    "impact": "\u7eaf Python \u6784\u5efa\u5de5\u5177\u94fe\u4f9d\u8d56\u7248\u672c\u5347\u7ea7\uff08hatchling/pycparser/pytest/ruff/virtualenv/pip/uv \u7b49\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u903b\u8f91\u3001\u7aef\u70b9\u3001\u5e38\u91cf\u6216\u89e3\u6790\u8def\u5f84\uff0c\u4e0e Rust/Tauri \u7684 music_demo \u65e0\u5173",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u64cd\u4f5c"
+  },
+  {
+    "sha": "b3b18f8fc606e782ee7c82b0780a40c67b829072",
+    "subject": "[build] Remove temporary cooldown exceptions (#17936)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u4fee\u6539 pyproject.toml \u548c uv.lock \u4e2d\u7684 Python \u5305\u4f9d\u8d56\u51b7\u5374\u4f8b\u5916\u914d\u7f6e\uff08\u79fb\u9664 brotli/certifi/curl-cffi/deno/setuptools/virtualenv \u7684\u4e34\u65f6\u4f8b\u5916\uff09\uff0c\u5c5e\u4e8e yt-dlp \u81ea\u8eab\u6784\u5efa\u5de5\u5177\u94fe\u8c03\u6574\uff0c\u4e0e music_demo \u7684 Rust \u4ee3\u7801\u65e0\u5173\u3002",
+    "suggested_action": "\u65e0\u9700\u5904\u7406\uff0c\u8df3\u8fc7\u3002"
+  },
+  {
+    "sha": "b77c9304e1c4220cca450c583491904daf8455af",
+    "subject": "[ci] Run required checks on all branches (#17953)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u4fee\u6539\u4e0a\u6e38 .github/workflows \u4e2d\u4e24\u4e2a CI \u914d\u7f6e\u6587\u4ef6\u7684\u89e6\u53d1\u5206\u652f\uff08master \u2192 **\uff09\uff0c\u4e0e music_demo \u7684 Rust extractor \u4ee3\u7801\u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u4efb\u4f55\u7ffb\u8bd1\u6216\u9002\u914d\u3002"
+  },
+  {
+    "sha": "0b8f7258b9176524d4a8145dbcdbf87e0d95c426",
+    "subject": "[misc] Use `ini_options` table for pytest config (#17952)",
+    "type": "T4",
+    "impact": "\u7eaf pytest \u914d\u7f6e\u8868\u540d\u53d8\u66f4\uff08[tool.pytest] \u2192 [tool.pytest.ini_options]\uff09\uff0c\u4ec5\u5f71\u54cd Python \u9879\u76ee\u81ea\u8eab\u7684\u6d4b\u8bd5\u6846\u67b6\u914d\u7f6e\uff0c\u4e0e music_demo \u7684 Rust extractor / \u64ad\u653e\u5668\u65e0\u5173",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "34ea29166e37d6f16849217982d0429aafc463e8",
+    "subject": "[build] Use `macos-15-intel` runner for `macos` builds (#17944)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u6539\u52a8 yt-dlp \u81ea\u8eab .github/workflows/ \u4e0b\u7684 CI \u6784\u5efa\u6d41\u6c34\u7ebf\uff08macOS runner \u7248\u672c\u3001verify_macos \u53c2\u6570\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u903b\u8f91\u3001client \u914d\u7f6e\u3001\u7aef\u70b9\u6216\u6b63\u5219\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+  },
+  {
+    "sha": "f264a6cbd1f630894da0f368df00f8aae50140e0",
+    "subject": "Release 2026.10.26",
+    "type": "T4",
+    "impact": "\u7eaf\u7248\u672c\u53d1\u5e03 commit\uff1a\u4ec5\u66f4\u65b0 version.py \u7248\u672c\u53f7\uff082026.10.21\u21922026.10.26\uff09\u548c Changelog.md \u6761\u76ee\u3002changelog \u4e2d\u63d0\u5230\u7684\u6539\u52a8\uff08Python 3.10 EOL\u3001Windows 10 \u6700\u4f4e\u8981\u6c42\u3001brotli/certifi \u5b89\u5168\u8865\u4e01\u3001curl_cffi 0.17.x \u652f\u6301\u3001odnoklassniki boosty \u4fee\u590d\uff09\u5747\u4e3a\u4e0a\u6e38 Python \u751f\u6001\u6216\u5176\u4ed6\u7ad9\u70b9\u53d8\u66f4\uff0c\u4e0e music_demo \u7684 Rust/Tauri YouTube/Bilibili/Audius extractor \u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u4efb\u4f55\u4ee3\u7801\u53d8\u66f4\u3002"
+  },
+  {
+    "sha": "c91f8de0bfb3577894abad716eaaa01659e6bd14",
+    "subject": "[build] Update 3 dependencies (#17933)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u66f4\u65b0 Python \u6784\u5efa\u4f9d\u8d56\uff08brotlicffi 1.2.0.2\u21921.2.1.0\u3001setuptools 84.0.0\u219284.2.1\u3001virtualenv 21.14.11\u219221.14.13\uff09\uff0c\u6d89\u53ca bundle/requirements/*.txt\u3001pyproject.toml\u3001uv.lock\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u903b\u8f91\u6216 API \u7aef\u70b9\u3002",
+    "suggested_action": "\u8df3\u8fc7"
+  },
+  {
+    "sha": "7e3644cfa6d6a965889ce23c9e50f46ecc1cb705",
+    "subject": "[cleanup] Misc (#17892)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u5168\u90e8\u4e3a\u6587\u6863/\u6784\u5efa\u5de5\u5177/\u6ce8\u91ca\u53d8\u66f4\uff1aChangelog URL \u4fee\u6b63\u3001Maintainers.md \u65b0\u589e\u7ef4\u62a4\u8005\u3001Makefile \u6ce8\u91ca\u6539\u4e3a dlp-bot\u3001changelog_override.json \u65b0\u589e brotli/certifi \u5b89\u5168\u8bf4\u660e\u6761\u76ee\u3001pyproject.toml \u65b0\u589e uv exclude-newer \u5305\u3001jsc/_builtin/vendor/_info.py \u4ec5\u6ce8\u91ca\u6587\u5b57\u53d8\u66f4\uff08VERSION/HASHES \u672a\u53d8\uff09\u3002\u4e0d\u6d89\u53ca\u4efb\u4f55 client \u5e38\u91cf\u3001\u7aef\u70b9\u3001\u6b63\u5219\u3001\u7b7e\u540d\u903b\u8f91\u6216\u6d41\u9009\u62e9\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\uff0c\u8df3\u8fc7\u3002"
+  },
+  {
+    "sha": "755a01732c2d8f1406b23221f0d1b68af8e00fc5",
+    "subject": "[ci] Test with PyPy 3.12 (#17926)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u4fee\u6539\u4e0a\u6e38 .github/workflows \u7684 CI \u6d4b\u8bd5\u77e9\u9635\uff08\u65b0\u589e pypy-3.12\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor\u3001\u5e38\u91cf\u6216\u89e3\u6790\u903b\u8f91\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "fd26888eb0087daf601ae3b2c79650e0d693ea60",
+    "subject": "[ci] Update 7 actions in 9 workflows (#17925)",
+    "type": "T4",
+    "impact": "\u65e0\u3002\u6539\u52a8\u5168\u90e8\u4f4d\u4e8e\u4e0a\u6e38 .github/workflows/\uff0c\u4ec5\u66f4\u65b0 GitHub Actions \u7248\u672c\uff08setup-python\u3001upload-artifact\u3001download-artifact\u3001codeql\u3001pypi-publish\u3001zizmor \u7b49\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u4ee3\u7801\u3001\u5e38\u91cf\u3001\u7aef\u70b9\u6216\u89e3\u6790\u903b\u8f91\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "7747073a2b00ca4688637eef4e168af9d2a806cb",
+    "subject": "[build] Update 13 dependencies (#17924)",
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\uff1a\u7eaf Python \u4f9d\u8d56\u7248\u672c\u66f4\u65b0\uff08build.txt / curl-cffi.txt / default.txt\uff09\uff0c\u4e0d\u6d89\u53ca extractor \u903b\u8f91\u3001client \u914d\u7f6e\u3001\u7aef\u70b9\u6216\u89e3\u6790\u8def\u5f84",
+    "suggested_action": "\u8df3\u8fc7\uff0cmusic_demo \u4e3a Rust \u9879\u76ee\uff0c\u4e0d\u4f9d\u8d56 yt-dlp Python \u5305"
+  },
+  {
+    "sha": "15262b0b9813131e72236f7fc9a663407ac295b1",
+    "subject": "[test:networking] Fix supported impersonate targets test (#17931)",
+    "type": "T4",
+    "impact": "\u4ec5\u4fee\u6539 yt-dlp \u5185\u90e8 test/test_networking.py\uff08CurlCFFI impersonate handler \u6d4b\u8bd5\u65ad\u8a00\uff09\uff0c\u4e0e music_demo \u7684 Rust extractor \u65e0\u4efb\u4f55\u5173\u8054",
+    "suggested_action": "\u65e0\u9700\u5904\u7406\uff0c\u8df3\u8fc7"
+  },
+  {
+    "sha": "7f7106cd323e17ffd3d4119250739cf1ae520cea",
+    "subject": "[rh:curl_cffi] Support `curl_cffi` 0.17.x (#17929)",
+    "type": "T4",
+    "impact": "\u65e0\u3002curl_cffi \u662f Python \u4fa7\u7684 HTTP \u7f51\u7edc\u5e93\uff0c\u7528\u4e8e TLS \u6307\u7eb9\u6a21\u62df\uff1bmusic_demo \u662f Rust/Tauri \u9879\u76ee\uff0cHTTP \u8bf7\u6c42\u7531 Rust \u5ba2\u6237\u7aef\uff08reqwest \u7b49\uff09\u53d1\u51fa\uff0c\u4e0d\u4f9d\u8d56 curl_cffi\u3002BROWSER_TARGETS \u8868\uff08chrome151/152\u3001firefox153-155\u3001safari270\uff09\u4ec5\u5f71\u54cd yt-dlp \u81ea\u8eab\u7684 Python \u7f51\u7edc\u5c42\uff0c\u4e0d\u6d89\u53ca\u6211\u65b9 extractor \u5e38\u91cf\u3001\u7aef\u70b9\u6216\u7b7e\u540d\u903b\u8f91\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
+    "sha": "fa9886678eb65103303c627b8e013f13f8999b41",
+    "subject": "[ie/odnoklassniki] Fix boosty direct link extraction (#17749)",
+    "type": "T4",
+    "impact": "\u65e0\u5173\uff1a\u4e0a\u6e38\u4fee\u6539\u7684\u662f Odnoklassniki/Boosty \u63d0\u53d6\u5668\uff0cmusic_demo \u4e0d\u5305\u542b\u8be5\u7ad9\u70b9\u7684 extractor\uff0c\u65e0\u4efb\u4f55\u5f71\u54cd\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
+  },
+  {
     "sha": "9b58cb33d0cd3e823c8d8732f6adce8faa1f37e3",
     "subject": "[build] Always use latest Python version on Windows (#17901)",
     "type": "T4",
-    "impact": "\u65e0\u5173\uff1a\u4ec5\u4fee\u6539\u4e0a\u6e38 yt-dlp \u7684 GitHub Actions CI \u6784\u5efa\u914d\u7f6e\uff0c\u4e0e music_demo \u4ee3\u7801\u65e0\u5173",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "\u65e0\u3002\u4ec5\u4fee\u6539 yt-dlp \u81ea\u8eab\u7684 .github/workflows/build.yml\uff08CI \u4e2d setup-python \u52a0 check-latest: true\uff09\uff0c\u4e0e music_demo \u7684 Rust/Tauri \u4ee3\u7801\u3001extractor \u903b\u8f91\u3001\u7aef\u70b9/\u5e38\u91cf\u5747\u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "43a45ae37419b2a90db710c9fd06cd250ef524d3",
     "subject": "[docs] Add changelog entries for dropping Py3.10 & Win8 support (#17889)",
     "type": "T4",
-    "impact": "\u65e0\u5173\uff0c\u4e0a\u6e38 docs/changelog \u53d8\u66f4\uff0c\u4e0d\u6d89\u53ca music_demo \u7684 extractor\u3001client \u914d\u7f6e\u3001\u7aef\u70b9\u6216\u903b\u8f91",
-    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1"
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u4fee\u6539 devscripts/changelog_override.json\uff0c\u5185\u5bb9\u4e3a yt-dlp \u81ea\u8eab Python \u6700\u4f4e\u7248\u672c\u5347\u81f3 3.11\u3001Windows \u53d1\u5e03\u4e8c\u8fdb\u5236\u8981\u6c42 Win10+ \u7684 changelog \u6761\u76ee\u3002music_demo \u662f Rust/Tauri \u5e94\u7528\uff0c\u4e0d\u8fd0\u884c\u65f6\u8c03\u7528 yt-dlp\uff0c\u4ea6\u4e0d\u4f9d\u8d56\u5176 Python \u7248\u672c\u6216 Windows \u4e8c\u8fdb\u5236\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "3d28cf4780fa88689fc50010d72cf2f40ce3a3b8",
     "subject": "Remove Python 3.10 support (#17160)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd\u6211\u65b9\u4ee3\u7801\uff1b\u4e0a\u6e38\u4e3a CI/\u6784\u5efa\u811a\u672c\u6e05\u7406\uff08\u5220\u9664 devscripts/tomlparse.py\u3001update_requirements.py\uff0cpyproject.toml \u964d requires-python \u81f3 >=3.11\uff0c\u6d4b\u8bd5\u7528 dt.timezone.utc\u2192dt.UTC \u547d\u540d\u5bf9\u9f50\uff09\uff0c\u672a\u6539\u4efb\u4f55 extractor / \u89e3\u6790\u8def\u5f84 / Po \u6c42\u89e3 / \u5ba2\u6237\u7aef\u914d\u7f6e",
-    "suggested_action": "\u65e0\u9700\u5904\u7406\uff1b\u5982\u6211\u65b9\u8ba1\u5212\u8ddf\u8fdb\u4e0b\u6e38\u6700\u5c0f Python \u7248\u672c\uff0c\u4ec5\u53c2\u8003\u4e0a\u6e38 pyproject.toml requires-python \u58f0\u660e\u5373\u53ef\uff0c\u4e0d\u9700\u8981\u590d\u5236\u4efb\u4f55\u5f00\u53d1\u811a\u672c\u6539\u52a8"
+    "impact": "\u65e0\u3002\u8be5 commit \u4ec5\u79fb\u9664 yt-dlp Python \u9879\u76ee\u7684 Python 3.10 \u652f\u6301\uff08CI \u77e9\u9635\u3001pyproject.toml\u3001uv.lock\u3001devscripts\u3001docs\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u903b\u8f91\u3001client \u914d\u7f6e\u5e38\u91cf\u3001\u7aef\u70b9\u6216\u6b63\u5219\uff0c\u4e0e music_demo Rust \u4ee3\u7801\u5b8c\u5168\u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "6ccd977303412151ee23352c6257dd658ffc1987",
     "subject": "Release 2026.10.21",
     "type": "T4",
-    "impact": "\u6b64 commit \u672c\u8eab\u662f\u53d1\u5e03\u6458\u8981\uff0c\u4e0d\u76f4\u63a5\u542b\u53ef\u79fb\u690d\u4ee3\u7801\u3002\u5176\u4e2d\u63d0\u53ca\u7684 YouTube \u76f8\u5173\u5b50 commit\uff08tv_samsung \u5ba2\u6237\u7aef\u3001web_embedded UA \u7b49\uff09\u9700\u5355\u72ec\u5206\u6790\u5404\u81ea commit SHA \u540e\u518d\u5224\u65ad\u3002",
-    "suggested_action": "\u8df3\u8fc7\uff1b\u82e5\u9700\u8ddf\u8fdb\u5176\u4e2d\u7684 YouTube \u53d8\u66f4\uff0c\u8bf7\u63d0\u4f9b\u5bf9\u5e94\u5b50 commit \u7684 SHA\u3002"
+    "impact": "\u672c commit \u4ec5\u4e3a release \u5143\u6570\u636e\uff08\u7248\u672c\u53f7\u3001Changelog\u3001CONTRIBUTORS\u3001supportedsites.md\uff09\uff0c\u4e0d\u542b\u5b9e\u9645\u4ee3\u7801\u6539\u52a8\u3002\u4f46 Changelog \u4e2d\u5217\u51fa\u7684 YouTube \u6761\u76ee\uff08Add tv_samsung client / Set tv_samsung as default / Fix initial data extraction / Use Safari UA for web_embedded\uff09\u662f\u540e\u7eed\u540c\u6b65\u7684\u89c4\u5212\u7ebf\u7d22\uff0c\u5f71\u54cd src-tauri/src/extractor/youtube/api.rs\u3002",
+    "suggested_action": "\u8df3\u8fc7\u672c commit\uff08\u7eaf release \u6253\u5305\uff09\u3002\u540e\u7eed\u5355\u72ec\u5904\u7406 Changelog \u4e2d\u5f15\u7528\u7684 YouTube \u5b50 commit\uff08817450d \u65b0\u589e tv_samsung client\u2192T1\uff1b8973412 \u6539\u9ed8\u8ba4 client\u2192T1/T2\uff1b12ac9ac initial data \u63d0\u53d6\u4fee\u590d\u2192T2\uff1bc7fb478 web_embedded Safari UA\u2192T1\uff09\u65f6\u518d\u9010\u6761\u7ffb\u8bd1\u8fdb api.rs\u3002"
   },
   {
     "sha": "8cdf4fea48ecf4064387375301d7f294ebdb17c1",
     "subject": "[build] Fix armv7l executable verification (#17886)",
     "type": "T4",
-    "impact": "\u65e0\u5173",
-    "suggested_action": "\u65e0\u9700\u5904\u7406\uff0c\u4e0a\u6e38\u6784\u5efa/\u6d4b\u8bd5\u914d\u7f6e\uff0c\u4e0emusic_demo\u65e0\u5173"
+    "impact": "\u65e0\u5f71\u54cd\u3002\u8be5 commit \u4ec5\u4fee\u6539 yt-dlp \u81ea\u8eab CI \u4e2d armv7l \u53ef\u6267\u884c\u6587\u4ef6\u7684 Docker \u9a8c\u8bc1\u955c\u50cf\u53ca zip \u89e3\u538b\u56de\u9000\u903b\u8f91\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u914d\u7f6e\u3001\u7aef\u70b9\u3001\u89e3\u6790\u903b\u8f91\u6216\u65b0\u7ad9\u70b9\u652f\u6301\u3002",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\uff0c\u8df3\u8fc7\u3002"
   },
   {
     "sha": "36b92b4f16c886df59de36f238db2534525b64a4",
     "subject": "[cleanup] Misc (#17569)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd\uff1b\u4e0a\u6e38\u6539\u52a8\u4f4d\u4e8e README.md\uff08\u6587\u6863\uff09\u3001devscripts/changelog_override.json\uff08changelog \u5de5\u5177\u811a\u672c\uff09\u3001yt_dlp/downloader/external.py\uff08curl downloader \u7248\u672c\u5224\u65ad\uff0c\u4e0e extractor \u65e0\u5173\uff09",
-    "suggested_action": "\u65e0\u9700\u64cd\u4f5c"
+    "impact": "\u65e0\u3002\u6539\u52a8\u4ec5\u6d89\u53ca README \u6587\u6863\uff08\u79fb\u9664\u9009\u9879\u5f52\u7c7b\u8c03\u6574\uff09\u3001changelog_override.json\uff08\u5143\u6570\u636e\uff09\u3001\u4ee5\u53ca downloader/external.py \u4e2d CurlFD \u7684\u4e00\u5b57\u7b26\u4fee\u590d\uff08> \u2192 >=\uff09\uff0c\u5747\u4e0e music_demo \u7684 YouTube/Bilibili/Audius extractor \u53ca playback adapter \u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "a51ef56c03e64c37fe6fe0337752515fc3b06354",
     "subject": "[ie/youtube] Improve error messages (#17884)",
-    "type": "T2",
-    "impact": "youtube/player.rs \u6216 youtube/api.rs - YouTube \u89c6\u9891\u4e0d\u53ef\u64ad\u653e\u9519\u8bef\u6d88\u606f\u89e3\u6790\u903b\u8f91",
-    "suggested_action": "\u4eba\u5de5\u9002\u914d\uff1a\u4e0a\u6e38\u6539\u8fdb\u4e86 playability_statuses \u9519\u8bef\u6d88\u606f\u63d0\u53d6\u903b\u8f91\uff08\u65b0\u589e ivm \u5b57\u6bb5\u904d\u5386\u3001\u53bb\u91cd\u5224\u65ad\uff09\u3002music_demo \u9700\u5728 YouTube \u64ad\u653e\u5668\u54cd\u5e94\u5904\u7406\u4e2d\u540c\u6b65\u66f4\u65b0\u9519\u8bef\u6d88\u606f\u89e3\u6790\u8def\u5f84\uff0c\u4f46\u65e0\u5e38\u91cf/\u7aef\u70b9\u53d8\u66f4\uff0c\u98ce\u9669\u8f83\u4f4e\u3002",
-    "skip": true,
-    "reason": "T2 \u903b\u8f91\u7ea7\u6539\u52a8\uff08\u7b7e\u540d/PO token/\u89e3\u6790\u8def\u5f84\uff09\uff0c\u9700\u4eba\u5de5\u9002\u914d\uff1b\u89c1 impact \u63cf\u8ff0"
+    "type": "T4",
+    "impact": "\u7eaf Python \u4fa7\u9519\u8bef\u6587\u6848\u63d0\u53d6\u903b\u8f91\u6539\u8fdb\uff08\u65b0\u589e interstitialViewModel \u56de\u9000\u8def\u5f84\u3001\u907f\u514d reason/subreason \u91cd\u590d\u62fc\u63a5\uff09\uff0c\u4e0d\u6d89\u53ca client \u5e38\u91cf\u3001\u7b7e\u540d\u7b97\u6cd5\u3001\u6d41\u9009\u62e9\u6216\u65b0\u7ad9\u70b9\uff1b\u6211\u65b9 youtube/player.rs \u4ec5 166 \u884c\uff0c\u672a\u590d\u523b yt-dlp \u7684 error message \u62fc\u88c5\u903b\u8f91",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\uff0c\u8df3\u8fc7"
   },
   {
     "sha": "f59cd0ba0a3c666fa5d8793b073fa9f03cfecc22",
     "subject": "[build] Update 2 dependencies (#17882)",
     "type": "T4",
-    "impact": "\u65e0 - Python \u6784\u5efa\u4f9d\u8d56\u5347\u7ea7\uff08filelock, deno\uff09\uff0c\u4e0e music_demo \u81ea\u7814 YouTube extractor \u65e0\u5173",
-    "suggested_action": "\u5ffd\u7565"
+    "impact": "\u65e0\u5f71\u54cd\u3002\u6b64 commit \u4ec5\u66f4\u65b0 yt-dlp Python \u9879\u76ee\u7684\u6784\u5efa\u4f9d\u8d56\uff08filelock 4.1.1\u21924.1.2\u3001deno 2.9.7\u21922.9.8\uff09\uff0c\u4e0e music_demo\uff08Rust/Tauri\uff09\u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "f82b268121fcb9313c5d78654f053606223d8483",
     "subject": "[build] Bypass cooldown for `deno` (#17880)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd\uff1a\u4e0a\u6e38 pyproject.toml \u6784\u5efa\u914d\u7f6e\uff0c\u4e0e music_demo \u7684 extractor \u5e38\u91cf/\u7aef\u70b9/\u903b\u8f91\u65e0\u5173",
-    "suggested_action": "\u5ffd\u7565"
+    "impact": "\u4ec5\u4fee\u6539 pyproject.toml \u4e2d uv \u6784\u5efa\u5de5\u5177\u7684\u5305\u51b7\u5374\u914d\u7f6e\uff0c\u4e0e YouTube/Bilibili extractor \u903b\u8f91\u3001\u7aef\u70b9\u3001\u5ba2\u6237\u7aef\u5e38\u91cf\u5747\u65e0\u5173",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1"
   },
   {
     "sha": "12ac9aca79671420724227aca37bc888c604a6f8",
     "subject": "[ie/youtube] Fix initial data extraction (#17703)",
-    "type": "T2",
-    "impact": "youtube/api.rs - _search_json / ytInitialData \u63d0\u53d6\u903b\u8f91\uff1b\u53ef\u80fd\u5f71\u54cd visitor token \u83b7\u53d6\u4e0e\u9875\u9762\u89e3\u6790\u8def\u5f84",
-    "suggested_action": "\u68c0\u67e5\u6211\u65b9 youtube/api.rs \u4e2d\u662f\u5426\u4f7f\u7528 _search_json \u6216\u6b63\u5219\u5339\u914d ytInitialData\uff0c\u5982\u5b58\u5728\u5219\u9700\u9002\u914d\u65b0\u589e\u7684 <script id='yt-initial-data'> \u5907\u9009\u89e3\u6790\u8def\u5f84\uff08T2 \u903b\u8f91\u79fb\u690d\uff09",
-    "skip": true,
-    "reason": "T2 \u903b\u8f91\u7ea7\u6539\u52a8\uff08\u7b7e\u540d/PO token/\u89e3\u6790\u8def\u5f84\uff09\uff0c\u9700\u4eba\u5de5\u9002\u914d\uff1b\u89c1 impact \u63cf\u8ff0"
+    "type": "T4",
+    "impact": "\u4e0a\u6e38\u5728 HTML \u7f51\u9875\u89e3\u6790\u5c42\u65b0\u589e <script id=\"yt-initial-data\"> \u66ff\u4ee3\u63d0\u53d6\u8def\u5f84\uff08_YT_INITIAL_DATA_ALT_RE\uff09\uff0c\u4f5c\u4e3a ytInitialData \u7684\u9996\u9009\u89e3\u6790\u65b9\u5f0f\u3002\u6211\u65b9 youtube/api.rs \u8d70 Innertube API \u76f4\u8fde\uff08/youtubei/v1/search\u3001/youtubei/v1/player\uff09\uff0c\u4e0d\u505a HTML \u521d\u59cb\u6570\u636e\u6293\u53d6\uff0c\u4e0d\u53d7\u5f71\u54cd\u3002",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\u3002\u82e5\u672a\u6765\u6211\u65b9\u65b0\u589e watch \u9875 HTML \u6293\u53d6\u903b\u8f91\uff0c\u518d\u540c\u6b65\u6b64\u53cc\u8def\u5f84\u63d0\u53d6\u7b56\u7565\uff08\u5148 script#yt-initial-data\uff0c\u518d window[\"ytInitialData\"]/ytInitialData \u56de\u9000\uff09\u3002"
   },
   {
     "sha": "fe84bef3969de96ceb39ca988425fdd3895bbfb1",
     "subject": "[ie/kick] Rework extractors (#17322)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd\u2014\u2014music_demo \u5f53\u524d\u652f\u6301 audius/bilibili/youtube\uff0c\u4e0d\u5305\u542b kick \u5e73\u53f0",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "Kick (kick.com) extractor rework; music_demo has no Kick extractor \u2014 supports only YouTube/Bilibili/Audius",
+    "suggested_action": "\u65e0\u9700\u5904\u7406\uff0c\u4e0e music_demo \u65e0\u5173"
   },
   {
     "sha": "70279f2f0c576e23e1ec1406317d2cb85586af3f",
     "subject": "[build] Update 33 dependencies (#17581)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173\uff1a\u4ec5\u66f4\u65b0 Python \u9879\u76ee\u4f9d\u8d56\uff08requirements.txt\uff09\uff0c\u4e0d\u6d89\u53ca Rust extractor \u903b\u8f91\u3001client \u914d\u7f6e\u6216\u7aef\u70b9",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "\u65e0\u3002\u7eaf Python \u5305\u7248\u672c\u5347\u7ea7\uff08build/curl-cffi/default \u4e09\u7ec4 requirements\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u903b\u8f91\u3001\u7aef\u70b9\u3001client \u914d\u7f6e\u6216\u89e3\u6790\u8def\u5f84\u53d8\u66f4\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "897341241f2bfb2439fe0367f4c7c9ccd29a3828",
     "subject": "[ie/youtube] Set `tv_samsung` as a default client (#17805)",
-    "type": "T2",
-    "impact": "youtube/api.rs \u2014 DEFAULT_CLIENTS\u5e38\u91cf\u3001\u5e74\u9f84\u9650\u5236\u89c6\u9891fallback\u903b\u8f91\uff08\u79fb\u9664tv_downgraded\u56de\u9000\uff09",
-    "suggested_action": "\u4eba\u5de5\u8bc4\u4f30\uff1amusic_demo\u81ea\u7814YouTube extractor\u662f\u5426\u9700\u8981\u66f4\u65b0\u9ed8\u8ba4client\u5217\u8868\u53ca\u5e74\u9f84\u95e8\u63a7\u56de\u9000\u7b56\u7565\uff0c\u5c06tv_samsung\u7eb3\u5165DEFAULT_CLIENTS\uff0c\u5e76\u4ece_is_agegated\u5206\u652f\u4e2d\u79fb\u9664tv_downgraded\u56de\u9000\u8def\u5f84",
+    "type": "T1",
+    "impact": "youtube/api.rs \u9700\u65b0\u589e TV_SAMSUNG client \u5e38\u91cf\uff08INNERTUBE key + client_version\uff09\uff1b\u9ed8\u8ba4\u5ba2\u6237\u7aef\u5217\u8868\u4ece (visionos, web) \u53d8\u4e3a (tv_samsung, visionos, web)\uff1bauthed/premium \u8def\u5f84\u4e2d tv_downgraded \u88ab tv_samsung \u66ff\u6362\u3002\u5f71\u54cd youtube/player.rs \u4e0e youtube/search.rs \u4e2d\u5ba2\u6237\u7aef\u9009\u62e9\u903b\u8f91\u3002",
+    "suggested_action": "\u5728 api.rs \u63d0\u53d6 TV_SAMSUNG \u7684 INNERTUBE \u914d\u7f6e\uff08\u9700\u4ece\u4e0a\u6e38 _base.py \u7684 INNERTUBE_CLIENTS \u5b57\u5178\u83b7\u53d6 key/version\uff09\uff1b\u5c06\u9ed8\u8ba4\u5ba2\u6237\u7aef\u4f18\u5148\u7ea7\u66f4\u65b0\u4e3a tv_samsung \u2192 visionos \u2192 web\uff1b\u5c06 authed/premium \u5206\u652f\u4e2d tv_downgraded \u66ff\u6362\u4e3a tv_samsung\uff1b\u79fb\u9664 age-restricted+Kids \u5206\u652f\u4e2d append tv_downgraded \u7684\u903b\u8f91\uff08\u82e5\u6211\u65b9\u6709\u5bf9\u5e94\u6761\u4ef6\u5206\u652f\u5219\u5220\u9664\uff09\u3002",
     "skip": true,
-    "reason": "T2 \u903b\u8f91\u7ea7\u6539\u52a8\uff08\u7b7e\u540d/PO token/\u89e3\u6790\u8def\u5f84\uff09\uff0c\u9700\u4eba\u5de5\u9002\u914d\uff1b\u89c1 impact \u63cf\u8ff0"
+    "reason": "git apply --check \u5931\u8d25:\nerror: No valid patches in input (allow with \"--allow-empty\")\n"
   },
   {
     "sha": "817450d28d72e12c9fbac6b4c435ee97e68083ef",
     "subject": "[ie/youtube] Add `tv_samsung` client  (#17723)",
     "type": "T1",
-    "impact": "youtube/api.rs - INNERTUBE_CLIENTS \u914d\u7f6e",
-    "suggested_action": "\u53ef\u9009\u79fb\u690d\uff1a\u82e5 music_demo \u9700\u652f\u6301 Samsung TV \u7aef\u70b9\u53ef\u540c\u6b65\u8be5 client \u914d\u7f6e\u5e38\u91cf",
-    "skip": true,
-    "reason": "old \u7247\u6bb5\u672a\u5728 src-tauri/src/extractor/youtube/api.rs \u4e2d\u627e\u5230\uff08\u9010\u5b57\u5339\u914d\u5931\u8d25\uff09; old[:100]=\"    'ANDROID_VR'\""
+    "impact": "youtube/api.rs \u2014 \u4e0a\u6e38 INNERTUBE_CLIENTS \u65b0\u589e tv_samsung \u6761\u76ee\uff08clientName=TVHTML5, clientVersion=5.20260707, Samsung TV Tizen \u73af\u5883\uff09\u3002\u6211\u65b9\u5f53\u524d\u4f7f\u7528 WEB_REMIX / ANDROID_VR\uff0c\u6b64\u5ba2\u6237\u7aef\u4e3a Samsung TV \u4e13\u7528 fallback\uff0c\u975e\u6838\u5fc3\u63d0\u53d6\u8def\u5f84\u3002",
+    "suggested_action": "\u4f4e\u4f18\u5148\u7ea7\uff1a\u53ef\u5728 youtube/api.rs \u4e2d\u8ffd\u52a0 TV_SAMSUNG \u5e38\u91cf\u4f5c\u4e3a\u989d\u5916 fallback \u5ba2\u6237\u7aef\uff08client_name=\"TVHTML5\", client_version=\"5.20260707\", device_make=\"Samsung\", device_model=\"UKS9800\"\uff09\uff0c\u4f46\u4e0d\u5f71\u54cd\u73b0\u6709\u63d0\u53d6\u903b\u8f91\uff0c\u6682\u4e0d\u5f3a\u5236\u8ddf\u8fdb\u3002",
+    "translated": true
   },
   {
     "sha": "51bab8a0116f4d8004c315706d809782607d5847",
     "subject": "[ie/odnoklassniki] Fix extractor (#17739)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173\uff0cmusic_demo \u4e0d\u652f\u6301 Odnoklassniki \u7ad9\u70b9",
-    "suggested_action": "\u5ffd\u7565\u6b64 commit"
+    "impact": "\u65e0\u3002music_demo \u4ec5\u652f\u6301 audius / bilibili / youtube / wechat\uff0c\u65e0 odnoklassniki (ok.ru) extractor\u3002",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\uff0c\u5ffd\u7565\u3002"
   },
   {
     "sha": "779f59966974dcec0370a5834f78d7747aafe43c",
     "subject": "[ci] Update 3 actions in 3 workflows (#17748)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd",
-    "suggested_action": "\u5ffd\u7565\uff1a\u7eaf GitHub Actions CI \u5de5\u4f5c\u6d41\u66f4\u65b0\uff0c\u4e0d\u6d89\u53ca src-tauri/src/ \u4e0b\u4efb\u4f55\u63d0\u53d6\u5668\u3001\u64ad\u653e\u5668\u6216\u914d\u7f6e\u4ee3\u7801"
+    "impact": "\u4ec5\u6d89\u53ca yt-dlp \u4ed3\u5e93\u7684 .github/ CI \u5de5\u4f5c\u6d41\uff08QEMU/CodeQL/zizmor \u7248\u672c\u5347\u7ea7\u3001reusable workflow \u8bed\u6cd5\u4fee\u6b63\u3001actionlint \u5ffd\u7565\u9879\uff09\uff0c\u4e0e\u6211\u65b9 Rust/Tauri \u4ee3\u7801\u65e0\u5173",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u540c\u6b65"
   },
   {
     "sha": "a29f2a2b926cc16db9f8183172aeb5e17c8aa6d0",
     "subject": "[rh:websockets] Add legacy `connect` workaround for >=17.1 (#17747)",
     "type": "T4",
-    "impact": "\u65e0\u5173 - music_demo \u4e0d\u4f7f\u7528 WebSocket \u534f\u8bae",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "yt-dlp \u5185\u90e8 Python websockets \u8bf7\u6c42\u9002\u914d\u5c42\u7684\u517c\u5bb9\u6027\u4fee\u590d\uff08websockets>=17.1 \u7684 connect() \u5f03\u7528 workaround\uff09\uff0c\u4e0e music_demo \u7684 Rust \u7f51\u7edc\u6808\u65e0\u5173\u3002",
+    "suggested_action": "\u65e0\u9700\u5904\u7406\uff0c\u8df3\u8fc7\u3002"
   },
   {
     "sha": "caf63903a1f59e1765bfb390df2d89f47ae7a310",
     "subject": "[networking] Fix `+` decoding in SOCKS proxy credentials (#17728)",
     "type": "T4",
-    "impact": "\u4e0d\u5f71\u54cd\uff0c\u5c5e\u4e8e SOCKS \u4ee3\u7406\u51ed\u636e URL \u89e3\u7801\u4fee\u590d\uff0c\u4e0e music_demo \u7684 YouTube/Bilibili/Audius extractor\u3001\u64ad\u653e\u5668\u6216\u641c\u7d22\u673a\u5236\u65e0\u5173",
-    "suggested_action": "\u5ffd\u7565"
+    "impact": "\u65e0\u3002\u6539\u52a8\u4f4d\u4e8e yt_dlp/networking/_helper.py \u7684 make_socks_proxy_opts\uff0c\u5c06 SOCKS \u4ee3\u7406\u51ed\u636e\u7684 URL \u89e3\u7801\u4ece unquote_plus \u6539\u4e3a unquote\uff08\u4e0d\u518d\u628a + \u5f53\u4f5c\u7a7a\u683c\uff09\u3002music_demo \u662f Rust/Tauri \u64ad\u653e\u5668\uff0c\u672a\u79fb\u690d yt-dlp \u7684 SOCKS \u4ee3\u7406\u51ed\u636e\u89e3\u6790\u903b\u8f91\uff0cextractor \u5c42\uff08YouTube/Bilibili/Audius\uff09\u4e0d\u53d7\u5f71\u54cd\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "28731cbacbac08268d027d5d35fbe567aee5812a",
     "subject": "[utils] Improve `Content-Disposition` filename parsing (#17727)",
     "type": "T4",
-    "impact": "\u4e0a\u6e38 yt_dlp \u7684\u901a\u7528\u5de5\u5177\u51fd\u6570\u91cd\u6784\uff08disposition_filename / urlhandle_detect_ext\uff09\u53ca\u6d4b\u8bd5\uff1b\u672a\u89e6\u53ca Audius / Bilibili / YouTube \u4efb\u4f55\u4e00\u65b9 extractor\uff0cmusic_demo \u65e0\u5bf9\u5e94\u6539\u52a8\u70b9",
-    "suggested_action": "\u65e0\u9700\u5904\u7406\uff1b\u4ec5\u4e0a\u6e38\u5185\u90e8\u5de5\u5177\u6e05\u7406"
+    "impact": "\u65e0\u3002\u6539\u52a8\u4ec5\u6d89\u53ca yt-dlp \u5185\u90e8 `urlhandle_detect_ext` \u5de5\u5177\u51fd\u6570\uff08\u89e3\u6790 HTTP Content-Disposition \u5934\u53d6\u6269\u5c55\u540d\uff09\u53ca googledrive extractor\u3002music_demo \u7684 YouTube/Bilibili/Audius extractor \u5747\u901a\u8fc7 API JSON \u54cd\u5e94\u83b7\u53d6\u683c\u5f0f\u4fe1\u606f\uff0c\u4e0d\u89e3\u6790 Content-Disposition \u5934\uff1bgoogledrive \u4e5f\u975e\u6211\u65b9\u652f\u6301\u6765\u6e90\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u79fb\u690d\u3002"
   },
   {
     "sha": "c2901ed367e359e9b70309a10f99c0ba449edcf4",
     "subject": "[rh:urllib] Fix relative redirects with dot segments (#17712)",
     "type": "T4",
-    "impact": "yt-dlp \u5185\u90e8\u7f51\u7edc\u5c42\u91cd\u5b9a\u5411\u5904\u7406\uff0cmusic_demo \u81ea\u7814 extractor \u4e0d\u4f9d\u8d56\u6b64\u4ee3\u7801\u8def\u5f84",
-    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\uff0c\u4e0e\u6211\u65b9\u4ee3\u7801\u65e0\u5173"
+    "impact": "yt-dlp \u5185\u90e8 urllib \u7f51\u7edc\u5c42\u4fee\u590d\uff08\u53bb\u9664 Location \u5934\u7684 percent-encode \u6b65\u9aa4\uff0c\u8ba9\u76f8\u5bf9\u8df3\u8f6c\u542b dot segments \u65f6\u7531 urllib \u539f\u751f\u89e3\u6790\uff09\u3002music_demo \u4f7f\u7528 Rust reqwest \u53d1\u8bf7\u6c42\uff0c\u5176\u91cd\u5b9a\u5411\u4e0e URL \u89c4\u8303\u5316\u884c\u4e3a\u7531 reqwest/reqwest::Url \u5185\u90e8\u5904\u7406\uff0c\u4e0d\u4f9d\u8d56 yt-dlp \u7684 networking \u5c42\uff0c\u65e0\u4efb\u4f55 extractor / client \u914d\u7f6e / \u7aef\u70b9\u5e38\u91cf\u53d8\u52a8\u3002",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\uff0c\u8df3\u8fc7\u3002"
   },
   {
     "sha": "f9eee6ba6252ea7924d2afcc27da4fd99c4dae3f",
     "subject": "[rh:urllib] Eagerly release `BytesIO` responses (#17717)",
     "type": "T4",
-    "impact": "\u65e0",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "\u65e0\u3002\u8fd9\u662f yt-dlp \u5185\u90e8 Python urllib \u7f51\u7edc\u5c42\u7684\u5185\u5b58\u4f18\u5316\uff08BytesIO \u7f13\u51b2\u533a\u91ca\u653e\u65f6\u673a\uff09\uff0c\u4e0e YouTube/Bilibili extractor \u7aef\u70b9\u3001client \u914d\u7f6e\u3001\u7b7e\u540d\u7b97\u6cd5\u5747\u65e0\u5173\u3002music_demo \u4e3a Rust \u81ea\u7814\u5b9e\u73b0\uff0c\u4e0d\u4f7f\u7528 yt-dlp \u7684 Python \u7f51\u7edc\u6808\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "9dd5e68cd7adf3abc70d229ab6805d4686414f1b",
     "subject": "[test:websockets] Update server hang workaround (#17718)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "\u65e0\u5f71\u54cd\u3002\u6539\u52a8\u4f4d\u4e8e test/test_websockets.py\uff0c\u662f websockets \u6d4b\u8bd5\u57fa\u7840\u8bbe\u65bd\u7684 server hang \u91cd\u8bd5\u903b\u8f91\u66f4\u65b0\uff0c\u4e0e music_demo \u7684 YouTube/Bilibili/Audius extractor \u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "39b31b2755ad480f4bf07307e7d9cfc664cb2333",
     "subject": "[utils] `setproctitle`: Fix NUL termination (#17724)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd\u2014\u2014\u8be5 commit \u4ec5\u4fee\u6539 yt-dlp \u81ea\u8eab\u7684 process title \u5de5\u5177\u51fd\u6570\u53ca\u5bf9\u5e94\u6d4b\u8bd5\uff0cmusic_demo \u4e0d\u8c03\u7528\u6b64\u51fd\u6570\u4e5f\u4e0d\u4f9d\u8d56\u8be5\u903b\u8f91",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "\u65e0\u3002\u8be5\u6539\u52a8\u4fee\u590d Python \u7aef yt-dlp \u7684 setproctitle \u5de5\u5177\u51fd\u6570\u4e2d prctl \u8c03\u7528\u65f6\u7f13\u51b2\u533a\u672a\u6b63\u786e NUL \u7ec8\u6b62\u7684\u95ee\u9898\uff0c\u5c5e\u4e8e Linux \u8fdb\u7a0b\u6807\u9898\u8bbe\u7f6e\u7684 Python \u5185\u90e8\u5de5\u5177\uff0c\u4e0e music_demo\uff08Rust/Tauri\uff09\u65e0\u4efb\u4f55\u5173\u8054\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "f45f14bd792bb998e987916608371939c345afce",
     "subject": "[misc/requirements] Fix locking for `pycparser` (#17746)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173\uff1b\u6b64 commit \u4ec5\u4fee\u6539 yt-dlp \u81ea\u8eab\u7684 Python \u4f9d\u8d56\u9501\u5b9a\u6587\u4ef6\uff08pycparser \u6dfb\u52a0\u81f3 bundle/requirements/default.txt\u3001pyproject.toml\u3001uv.lock\uff09",
-    "suggested_action": "\u65e0\u9700\u5904\u7406\uff1bmusic_demo \u4e0d\u4f9d\u8d56 Python \u5305\u7ba1\u7406\uff0c\u6b64\u66f4\u6539\u4e0d\u5f71\u54cd\u4efb\u4f55 extractor \u6216 playback adapter"
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u4fee\u6539 Python \u4f9d\u8d56\u9501\u5b9a\u6587\u4ef6\uff08bundle/requirements/default.txt\u3001pyproject.toml\u3001uv.lock\uff09\uff0c\u4e0e music_demo \u7684 Rust \u63d0\u53d6\u5668/\u64ad\u653e\u9002\u914d\u5668\u65e0\u4efb\u4f55\u5173\u8054\u3002",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "8a49065e18f34b437b71169bfb04319d9fcd229f",
     "subject": "[devscripts] `update_requirements`: Preserve `cffi` dependencies on `PyPy` (#17716)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173\u2014\u2014\u4ec5\u4fee\u6539 yt-dlp \u7684 devscripts/update_requirements.py\uff08Python \u5305\u7ba1\u7406\u811a\u672c\uff09",
-    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1"
+    "impact": "\u65e0",
+    "suggested_action": "skip \u2014 \u7eaf Python \u5f00\u53d1\u811a\u672c\uff08devscripts/update_requirements.py\uff09\u7684\u91cd\u547d\u540d\u6539\u52a8\uff0c\u4e0e music_demo \u65e0\u5173"
   },
   {
     "sha": "c7fb478d21e9e59524befbe23f7801bb267fb880",
     "subject": "[ie/youtube] Use Safari UA for web_embedded client (#17684)",
-    "type": "T1",
-    "impact": "youtube/api.rs \u2014 web_embedded client \u914d\u7f6e\uff08\u5982\u6709\uff09\uff1bplayer.rs \u683c\u5f0f\u4f18\u5148\u7ea7\u903b\u8f91\uff08\u5982\u9002\u914d\u4e86 web_safari \u540c\u7c7b\u578b deprioritize\uff09",
-    "suggested_action": "\u5728 api.rs \u7684 web_embedded \u5ba2\u6237\u7aef\u914d\u7f6e\u4e2d\u65b0\u589e userAgent \u5b57\u6bb5\uff1a\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.5 Safari/605.1.15,gzip(gfe)\"\u3002\u786e\u8ba4 music_demo \u662f\u5426\u4f7f\u7528 web_embedded \u5ba2\u6237\u7aef\uff08\u5982\u672a\u4f7f\u7528\u53ef\u8df3\u8fc7\uff09\u3002\u89c6\u9891\u683c\u5f0f\u4f18\u5148\u7ea7\u964d\u6743\u903b\u8f91\uff08HLS deprioritize\uff09\u5c5e yt-dlp \u5185\u90e8\u903b\u8f91\uff0cmusic_demo \u5982\u5df2\u9002\u914d web_safari \u540c\u7c7b\u5904\u7406\u5219\u540c\u6b65\u52a0\u5165 web_embedded\uff0c\u5426\u5219\u65e0\u9700\u6539\u52a8\u3002",
-    "skip": true,
-    "reason": "JSON \u65e0 edits \u5b57\u6bb5"
+    "type": "T4",
+    "impact": "\u6539\u52a8\u4ec5\u6d89\u53ca web_embedded \u5ba2\u6237\u7aef\uff08\u65b0\u589e Safari userAgent + HLS \u964d\u7ea7\u903b\u8f91\uff09\u3002\u6211\u65b9 YouTube extractor \u4ec5\u914d\u7f6e\u4e86 WEB_REMIX \u548c ANDROID_VR \u4e24\u4e2a client\uff0c\u672a\u4f7f\u7528 web_embedded\uff0c\u4e0d\u53d7\u5f71\u54cd\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\u3002\u82e5\u5c06\u6765\u65b0\u589e web_embedded \u5ba2\u6237\u7aef\u652f\u6301\uff0c\u518d\u8865\u5165\u8be5 UA \u5e38\u91cf\u4e0e HLS \u964d\u7ea7\u6761\u4ef6\u3002"
   },
   {
     "sha": "bbc809a1161d3bfca51fa36f59dda35556ee85a0",
     "subject": "[utils] `devalue`: Improve binary type parsing (#16934)",
     "type": "T4",
-    "impact": "\u65e0\u2014\u2014music_demo \u81ea\u7814 Rust YouTube extractor\uff0c\u4e0d\u4f9d\u8d56 yt-dlp \u7684 Python `yt_dlp/utils/jslib/devalue.py` \u6a21\u5757",
-    "suggested_action": "\u5ffd\u7565"
+    "impact": "\u65e0\u5f71\u54cd\u3002\u8be5 commit \u6539\u8fdb\u7684\u662f yt-dlp \u5185\u90e8 Python \u5de5\u5177\u6a21\u5757 yt_dlp/utils/jslib/devalue.py\uff08JS devalue \u5e8f\u5217\u5316\u683c\u5f0f\u7684 typed array / DataView / ArrayBuffer \u89e3\u6790\uff09\uff0cmusic_demo \u7684 YouTube extractor \u76f4\u63a5\u8c03\u7528 InnerTube JSON API\uff08api.rs \u4e2d\u7684 player/search \u7aef\u70b9\uff09\uff0c\u4e0d\u4f7f\u7528 devalue \u53cd\u5e8f\u5217\u5316\uff0c\u4ee3\u7801\u4e2d\u65e0\u5bf9\u5e94\u6a21\u5757\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "9caaf45401494e87a44562784a100e018e40f90e",
     "subject": "[ie] Do not warn on intentional generic results (#16683)",
     "type": "T4",
-    "impact": "\u4e0e\u6211\u65b9\u65e0\u5173 - \u6211\u65b9\u4e0d\u4f9d\u8d56 yt-dlp\uff0c\u81ea\u7814 YouTube/Bilibili extractor",
-    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u540c\u6b65"
+    "impact": "\u65e0\u5f71\u54cd\u3002\u8be5\u6539\u52a8\u4ec5\u4fee\u6539 yt-dlp Python \u4fa7 InfoExtractor.url_result \u7684\u65e5\u5fd7\u6291\u5236\u903b\u8f91\uff08generic ie_key \u65f6 smuggle to_generic \u6807\u8bb0\uff09\uff0c\u5c5e\u4e8e yt-dlp \u5185\u90e8 extractor \u57fa\u7840\u8bbe\u65bd\u3002music_demo \u81ea\u7814 Rust extractor \u4e0d\u8c03\u7528 yt-dlp\uff0c\u65e0\u5bf9\u5e94\u6587\u4ef6/\u673a\u5236\u3002",
+    "suggested_action": "\u65e0\u9700\u5904\u7406\uff0c\u8df3\u8fc7\u3002"
   },
   {
     "sha": "2f3929ba1a79996779deb4ad0d7b11368ca355ac",
     "subject": "[ie/applepodcasts] Fix token caching (#17567)",
     "type": "T4",
-    "impact": "\u65e0\u5173 - applepodcasts extractor \u4e0d\u5728 music_demo \u652f\u6301\u8303\u56f4\uff08\u4ec5 audius/bilibili/youtube\uff09",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "applepodcasts extractor\uff0cmusic_demo \u672a\u652f\u6301 Apple Podcasts \u6765\u6e90\uff0c\u65e0\u5bf9\u5e94\u6587\u4ef6",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1"
   },
   {
     "sha": "f1df65d5d7a97bd81b3c70bf4bc41897b0616f6e",
     "subject": "[utils]`download_range_func`: Update `__eq__` and `__repr__` to include `from_info` (#16393)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173\uff0c\u4e0a\u6e38 yt_dlp \u5185\u90e8\u5de5\u5177\u7c7b\u4fee\u6539",
-    "suggested_action": "\u8df3\u8fc7\uff0c\u4e0d\u5f71\u54cd\u6211\u65b9 YouTube/Bilibili/Audius extractor \u6216 playback \u9002\u914d\u5668"
+    "impact": "\u65e0\u5f71\u54cd\u3002\u8fd9\u662f yt-dlp Python \u7aef\u5185\u90e8\u5de5\u5177\u51fd\u6570 `download_range_func` \u7684\u7b49\u503c/\u8868\u793a\u903b\u8f91\u66f4\u65b0\uff0cmusic_demo \u4e0d\u5b9e\u73b0 download range \u673a\u5236\uff0c\u65e0\u5bf9\u5e94 Rust \u4ee3\u7801\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "3d062c86eab289a4dfd5b4f8c1992dc2a96e8c78",
     "subject": "[docs] Fix `Namespace` documentation (#17324)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173\uff0c\u7eaf\u4e0a\u6e38\u5185\u90e8\u6587\u6863\u6ce8\u91ca\u4fee\u590d",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "\u7eaf\u6587\u6863\u4fee\u6b63\uff1a\u79fb\u9664\u4e00\u884c\u6ce8\u91ca + \u4fee\u6539 Namespace \u7c7b docstring \u63aa\u8f9e\uff0c\u65e0\u4efb\u4f55\u529f\u80fd\u6027\u4ee3\u7801\u53d8\u66f4\uff0c\u4e0d\u5f71\u54cd music_demo \u4efb\u4f55 Rust \u5e38\u91cf/\u7aef\u70b9/\u89e3\u6790\u903b\u8f91\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "fcdbefb85f34059302215407b4a9f332eeffda23",
     "subject": "[utils] `subs_list_to_dict`: Fix empty value handling (#17311)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173\u3002\u8be5 commit \u4fee\u6539 yt-dlp \u5185\u90e8\u5de5\u5177\u51fd\u6570 `subs_list_to_dict`\uff08\u5b57\u5e55\u5217\u8868\u8f6c\u5b57\u5178\uff09\uff0cmusic_demo \u4e0d\u8fd0\u884c\u65f6\u8c03\u7528 yt-dlp\uff0c\u4e14\u4ee3\u7801\u5730\u56fe\u4e2d\u65e0\u5b57\u5e55\u76f8\u5173\u6a21\u5757\u3002",
-    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+    "impact": "\u65e0\u3002\u4fee\u6539\u7684\u662f yt_dlp \u901a\u7528\u5b57\u5e55\u5de5\u5177\u51fd\u6570 subs_list_to_dict \u5bf9\u7a7a\u5b57\u7b26\u4e32 id/ext \u7684\u8fb9\u754c\u5904\u7406\uff1bmusic_demo \u7684 Rust extractor\uff08youtube/bilibili/audius\uff09\u4e0d\u542b\u5b57\u5e55\u89e3\u6790\u903b\u8f91\uff0c\u65e0\u5bf9\u5e94\u4ee3\u7801\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u540c\u6b65\u3002"
   },
   {
     "sha": "8377aa9555c308ca95630a28c1f91decd6c2235a",
     "subject": "[update] Detect GitHub error page responses (#17555)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173\uff0c\u4e0a\u6e38 update.py \u4ec5\u5f71\u54cd yt-dlp \u81ea\u8eab\u66f4\u65b0\u903b\u8f91",
-    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+    "impact": "\u65e0\u3002\u4fee\u6539\u7684\u662f yt-dlp \u81ea\u8eab\u7684 update.py \u81ea\u66f4\u65b0\u673a\u5236\uff08\u68c0\u6d4b GitHub \u8fd4\u56de HTML \u9519\u8bef\u9875\u800c\u975e\u4e8c\u8fdb\u5236\u8d44\u6e90\uff09\uff0c\u4e0e music_demo \u7684 YouTube/Bilibili/Audius extractor \u53ca playback \u903b\u8f91\u5b8c\u5168\u65e0\u5173\u3002",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "28d35b7762ee4fb8c1214b2d26e7a28630d03992",
     "subject": "[ie/twitch:clips] Fix extractor (#17554)",
     "type": "T4",
-    "impact": "\u65e0 - twitch \u4e0d\u5728 music_demo \u652f\u6301\u5217\u8868\u4e2d",
-    "suggested_action": "\u5ffd\u7565\u6b64 commit"
+    "impact": "\u65e0\u5f71\u54cd\u3002music_demo \u4ee3\u7801\u5730\u56fe\u4e2d\u4e0d\u5305\u542b twitch extractor\uff0c\u8be5 commit \u4ec5\u66f4\u65b0 Twitch \u7ad9\u70b9 GraphQL \u64cd\u4f5c\u54c8\u5e0c\uff08ShareClipRenderStatus\uff09\uff0c\u4e0e\u6211\u65b9\u652f\u6301\u7684 audius/bilibili/youtube \u6765\u6e90\u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "94eba4c156af080e87caf10cf8ffbea03bd17407",
     "subject": "[ie/globalplayer] Fix extractors (#17442)",
     "type": "T4",
-    "impact": "\u4e0d\u5f71\u54cd\u6211\u65b9\u4ee3\u7801 - globalplayer\u662f\u4e0e\u6211\u4eec\u7684audius/bilibili/youtube\u65e0\u5173\u7684\u5916\u90e8\u7ad9\u70b9",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "\u65e0\u3002globalplayer \u662f Global/Music Radio UK \u7535\u53f0\u7ad9\u70b9\uff0c\u6211\u65b9 repo \u4ec5\u6709 audius/bilibili/youtube \u4e09\u4e2a extractor\uff0c\u4e0d\u5b58\u5728 globalplayer \u76f8\u5173\u4ee3\u7801\u3002",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "1d1351f40f0cbccd113e5b1ad1a37621008361ff",
     "subject": "[ie/bandcamp] Fix extractors (#17546)",
     "type": "T4",
-    "impact": "bandcamp \u7ad9\u70b9 extractor\uff0c\u4e0e\u6211\u65b9\u65e0\u5173",
-    "suggested_action": "\u5ffd\u7565\uff1a\u6211\u65b9\u4ee3\u7801\u56fe\u4e0d\u5305\u542b Bandcamp \u6765\u6e90"
+    "impact": "Bandcamp extractor \u4e0d\u5728\u6211\u65b9\u652f\u6301\u8303\u56f4\u5185\uff08\u6211\u65b9\u4ec5\u6709 audius/bilibili/youtube\uff09\uff0c\u65e0\u5bf9\u5e94\u6587\u4ef6",
+    "suggested_action": "\u65e0\u9700\u5904\u7406"
   },
   {
     "sha": "2089f8ad37de3a197c14afa4fb2bf066324409fd",
     "subject": "[ie/tubitv:series] Fix extractor (#17545)",
     "type": "T4",
-    "impact": "\u65e0\u5173\u6539\u52a8\uff1b\u4e0a\u6e38 tubitv.py \u7684 import \u91cd\u6784\u3001\u6d4b\u8bd5 URL \u52a0\u5c3e\u659c\u6760\u3001react query state \u63d0\u53d6\u903b\u8f91\uff08traverse_obj \u91cd\u6784\uff09\uff0c\u4e0e\u97f3\u4e50_demo \u7684 youtube/bilibili/wechat \u673a\u5236\u5b8c\u5168\u65e0\u5173",
-    "suggested_action": "\u5ffd\u7565\uff1b\u4e0a\u6e38 tubitv extractor \u7684 import \u8def\u5f84\u8c03\u6574\u4e0e\u89e3\u6790\u903b\u8f91\u91cd\u6784\u4e0d\u5f71\u54cd\u6211\u65b9\uff0cmusic_demo \u4e0d\u4f7f\u7528 tubitv"
+    "impact": "TubiTV extractor \u4fee\u590d\uff0c\u6211\u65b9\u672a\u5b9e\u73b0 tubitv \u6765\u6e90\uff0c\u65e0\u5bf9\u5e94\u6587\u4ef6",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
   },
   {
     "sha": "a2a8846b0d3ee87f5c31fc8615c790a84874dde7",
     "subject": "[ie/showroom] Fix extractor (#17488)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173\uff1b\u6211\u65b9\u4ec5\u652f\u6301 audius/bilibili/youtube\uff0cshowroom \u4e0d\u5728\u652f\u6301\u8303\u56f4\u5185",
-    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+    "impact": "SHOWROOM Live (showroom-live.com) extractor \u91cd\u6784\uff1a\u6539\u7528 API \u7aef\u70b9\u66ff\u4ee3 Nuxt \u9875\u9762\u6293\u53d6\u3001\u79fb\u9664 sr_id cookie \u4f9d\u8d56\u3001\u65b0\u589e thumbnail \u5b57\u6bb5 fallback\u3002music_demo \u65e0 showroom extractor\uff0c\u4e0d\u6d89\u53ca\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "d1cb4709cc7cb6130a544ec9d5f5be40943aa383",
     "subject": "[ie/tubitv] Improve extractor (#16428)",
     "type": "T4",
-    "impact": "\u65e0 \u2014 music_demo \u4e0d\u652f\u6301 TubiTV \u7ad9\u70b9",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "\u65e0\u3002music_demo \u4ec5\u652f\u6301 audius/bilibili/youtube \u63d0\u53d6\u5668\uff0c\u4e0d\u542b Tubi TV extractor\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "e164eebe19a6cb1aa1db4b45a8d6eb46ed7fbb48",
     "subject": "[ie/adn] Add `profile_id` extractor-arg (#17522)",
     "type": "T4",
-    "impact": "\u65e0\u5173\uff1aADN\uff08Animation Digital Network\uff09extractor \u65b0\u589e\u53c2\u6570\uff0cmusic_demo \u4ee3\u7801\u5730\u56fe\u4e2d\u65e0 ADN \u76f8\u5173\u4ee3\u7801\uff0c\u4e0d\u5f71\u54cd\u4efb\u4f55\u5df2\u91c7\u7eb3\u6765\u6e90",
-    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1"
+    "impact": "ADN\uff08Animation Digital Network / Cartoon Network\uff09extractor \u65b0\u589e profile_id \u53c2\u6570\uff0cmusic_demo \u65e0\u5bf9\u5e94 extractor\uff0c\u4e0d\u6d89\u53ca\u6211\u65b9\u4ee3\u7801",
+    "suggested_action": "\u5ffd\u7565"
   },
   {
     "sha": "66f49765d5a46c7be1c2c414f245c71530c4a2fd",
     "subject": "[ie/go] Improve error handling (#15882)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173\uff1a\u4e0a\u6e38\u6539\u52a8\u9488\u5bf9 Go.com/Freeform \u7ad9\u70b9\uff08AdobePass \u8ba4\u8bc1\u6d41\u5a92\u4f53\uff09\uff0c\u6211\u65b9\u4e0d\u96c6\u6210\u8be5 extractor",
-    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u540c\u6b65"
+    "impact": "GoIE\uff08Freeform/NatGeo \u7b49 AdobePass TV \u9891\u9053\uff09\u7684 extractor \u6539\u52a8\uff0c\u4e0e music_demo \u652f\u6301\u7684 Audius/Bilibili/YouTube \u65e0\u5173",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
   },
   {
     "sha": "9fb5969797e79d5138605ae6c2ae59e2a6e3be55",
     "subject": "[ie/ted] Fix extractor (#17510)",
     "type": "T4",
-    "impact": "\u65e0 \u2014 music_demo \u4e0d\u4f7f\u7528 TED extractor",
-    "suggested_action": "\u5ffd\u7565"
+    "impact": "\u65e0\u5f71\u54cd\u3002\u8be5 commit \u4ec5\u4fee\u6539 yt_dlp/extractor/ted.py\uff08TED \u7ad9\u70b9 extractor\uff09\uff0cmusic_demo \u672a\u5b9e\u73b0 TED \u6765\u6e90\uff0c\u4ee3\u7801\u5730\u56fe\u4e2d\u4e0d\u5b58\u5728 ted/ \u76ee\u5f55\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "88a9516584a2de7e27ffdbcd39875d2bf4813378",
     "subject": "[cleanup] Remove obsolete Python compatibility code (#17357)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd\uff1b\u5168\u90e8\u4e3a Python 2/3 \u517c\u5bb9\u6027\u6e05\u7406\uff08test/\u3001downloader/ism.py\u3001compat/\u3001docstring\u3001traceback.format_exception \u53c2\u6570\u7b80\u5316\u7b49\uff09\uff0c\u4e0d\u6d89\u53ca youtube extractor\u3001\u5ba2\u6237\u7aef\u914d\u7f6e\u3001\u7aef\u70b9\u6216 po_token \u903b\u8f91",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "\u65e0\u3002\u5168\u90e8\u6539\u52a8\u4e3a Python \u7248\u672c\u517c\u5bb9\u5c42\u6e05\u7406\uff08\u79fb\u9664 Py2/Py3 \u5206\u652f\u3001narrow-build \u56de\u9000\u3001\u65e7 API \u5305\u88c5\u3001docstring \u63aa\u8f9e\u66f4\u65b0\uff09\uff0c\u6d89\u53ca devscripts\u3001test/\u3001yt_dlp/compat\u3001networking\u3001utils \u7b49\u5185\u90e8\u6a21\u5757\uff0c\u672a\u89e6\u53ca YouTube/Bilibili/Audius \u7684 extractor \u5e38\u91cf\u3001\u7aef\u70b9\u3001\u6b63\u5219\u3001PO \u6c42\u89e3\u6216\u6d41\u9009\u62e9\u903b\u8f91\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "81ecd58b1394793e6da9998cc19fdb45657f1685",
     "subject": "[ie/niconico:channel] Support channels (#17398)",
-    "type": "T3",
-    "impact": "\u4e0a\u6e38\u65b0\u589e niconico \u9891\u9053 extractor\uff08ch.nicovideo.jp\uff09\uff0c\u4e0e\u6211\u65b9 youtube/bilibili \u65e0\u5173",
-    "suggested_action": "\u8df3\u8fc7\uff1b\u82e5 music_demo \u540e\u7eed\u9700\u652f\u6301 niconico \u5219\u53c2\u8003\u672c diff \u79fb\u690d\u65b0\u6765\u6e90",
-    "skip": true,
-    "reason": "T3 \u65b0\u6765\u6e90\u9700\u9aa8\u67b6\u751f\u6210\uff08gen_adapter\uff09\uff0c\u672c\u9636\u6bb5\u8df3\u8fc7"
+    "type": "T4",
+    "impact": "\u65e0\u5f71\u54cd\u3002music_demo \u4ec5\u5b9e\u73b0 YouTube / Bilibili / Audius \u4e09\u4e2a extractor\uff0c\u4e0d\u5305\u542b niconico \u7ad9\u70b9\u652f\u6301\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "5022b8c1192b643a19b2750e5989dd9212ab41dc",
     "subject": "[update] Remove bad advice (#17492)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd\u2014\u2014\u4ec5\u4fee\u6539 yt-dlp \u66f4\u65b0\u5668\u7684\u9519\u8bef\u63d0\u793a\u6587\u672c\uff0c\u4e0e music_demo \u7684 extractor/player \u903b\u8f91\u65e0\u5173",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "yt_dlp/update.py \u4e2d\u4e00\u884c\u9519\u8bef\u63d0\u793a\u5b57\u7b26\u4e32\u53d8\u66f4\uff08\u79fb\u9664' try running as administrator'\uff09\uff0c\u5c5e\u4e8e yt-dlp \u81ea\u66f4\u65b0\u673a\u5236\u7684 UI \u6587\u6848\uff0c\u4e0e YouTube/Bilibili extractor\u3001client \u914d\u7f6e\u3001\u7b7e\u540d\u7b97\u6cd5\u3001\u6d41\u89e3\u6790\u5747\u65e0\u5173",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
   },
   {
     "sha": "91f784d6fd911c0b8fc91645a9ba61ded0a8abb4",
     "subject": "[test] Fix handshake error matching for OpenSSL 4.x (#17491)",
     "type": "T4",
-    "impact": "None - only yt-dlp test files affected",
-    "suggested_action": "Skip - upstream test-only regex fix, no relevance to music_demo Rust extractors"
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u4fee\u6539 yt-dlp \u81ea\u8eab\u7684 Python \u6d4b\u8bd5\u6587\u4ef6\uff08test_networking.py / test_websockets.py\uff09\uff0c\u8c03\u6574 SSL \u9519\u8bef\u6b63\u5219\u4ee5\u9002\u914d OpenSSL 4.x\uff0c\u4e0d\u6d89\u53ca extractor\u3001\u7f51\u7edc\u5c42\u6216\u4efb\u4f55\u751f\u4ea7\u4ee3\u7801\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "3a08beaf031ab68f966401ead017ac81fe8486cf",
     "subject": "Release 2026.08.19",
-    "type": "T2",
-    "impact": "youtube/: visionos client fallback, channel_follower_count, live adaptive fragments generation; hls: empty fragment list crash; Request Handler: curl_cffi 0.16.x support",
-    "suggested_action": "\u4eba\u5de5\u9002\u914dYouTube visionos\u7aef\u70b9\u3001\u4fee\u590dlive\u81ea\u9002\u5e94\u6d41\u7247\u6bb5\u751f\u6210\u903b\u8f91\u3001HLS\u7a7a\u7247\u6bb5\u8fb9\u754c\u4fdd\u62a4\u3001\u66f4\u65b0curl_cffi\u7248\u672c\u7ea6\u675f\u3002TikTok share URL\u652f\u6301\u53ef\u8bc4\u4f30\u540e\u51b3\u5b9a\u662f\u5426\u79fb\u690d\u3002",
-    "skip": true,
-    "reason": "T2 \u903b\u8f91\u7ea7\u6539\u52a8\uff08\u7b7e\u540d/PO token/\u89e3\u6790\u8def\u5f84\uff09\uff0c\u9700\u4eba\u5de5\u9002\u914d\uff1b\u89c1 impact \u63cf\u8ff0"
+    "type": "T4",
+    "impact": "\u672c commit \u4ec5\u4e3a release \u6253\u5305\uff08changelog/version.py/supportedsites.md/CONTRIBUTORS\uff09\uff0c\u65e0 Rust \u53ef\u7ffb\u8bd1\u4ee3\u7801\u3002\u4f46 changelog \u4e2d\u5217\u51fa\u7684 YouTube \u5b50\u9879\u5bf9\u6211\u65b9\u6709\u5b9e\u9645\u5f71\u54cd\uff0c\u9700\u5355\u72ec\u8ddf\u8e2a\u5bf9\u5e94\u5b50 commit\uff1a(1) 'Player client maintenance' + 'Update player client versions' \u2192 \u6211\u65b9 youtube/api.rs \u7684 WEB_REMIX/ANDROID_VR \u5e38\u91cf\u9700\u66f4\u65b0\uff1b(2) 'Remove android_vr from default clients' \u2192 ANDROID_VR(api.rs:154) \u53ef\u80fd\u9700\u964d\u7ea7\u6216\u79fb\u9664\uff1b(3) 'Add visionos player client' \u2192 \u65b0\u589e client \u5e38\u91cf\uff08\u53ef\u9009\uff09\uff1b(4) 'Add web_embedded client fallbacks' \u2192 T2 \u56de\u9000\u903b\u8f91\uff1b(5) 'Fix live adaptive fragments generation' \u2192 T2 \u6d41\u89e3\u6790\uff1b(6) 'Extract channel_follower_count for collaborators' / 'tab: Always extract channel metadata' \u2192 T2 \u5143\u6570\u636e\u89e3\u6790",
+    "suggested_action": "\u672c commit \u6807\u8bb0\u4e3a T4 \u8df3\u8fc7\uff1b\u5bf9\u4e0a\u8ff0 YouTube \u5b50\u9879\uff0c\u9700\u5206\u522b checkout \u5404\u5b50 commit\uff08#17184, #17462, #17363, #17262, #17261, #17461, #17185, #17386\uff09\u5e76\u9010\u4e00\u7ffb\u8bd1 T1 \u5e38\u91cf\u66f4\u65b0\u4e0e T2 \u903b\u8f91\u9002\u914d"
   },
   {
     "sha": "594bd50c2c78ac432f81600d309fdc4e0a92d82c",
     "subject": "[cleanup] Misc (#17446)",
     "type": "T4",
-    "impact": "\u65e0\u5173 - \u4ec5\u4fee\u6539 README.md \u548c devscripts/changelog_override.json",
-    "suggested_action": "\u8df3\u8fc7\uff0c\u4e0d\u5f71\u54cd music_demo"
+    "impact": "README \u5fbd\u7ae0\u94fe\u63a5\u4fee\u6b63 + changelog_override \u5220\u9664\u6761\u76ee\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u4ee3\u7801\u3001\u5e38\u91cf\u6216\u7aef\u70b9",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\uff0c\u8df3\u8fc7"
   },
   {
     "sha": "cf68b8f43f141eff995c079c427014111022a755",
     "subject": "[ie/youtube:tab] Always extract channel metadata (#17386)",
-    "type": "T2",
-    "impact": "\u6211\u65b9 youtube/_tab.py \u7684 tab \u89e3\u6790\u903b\u8f91\uff1achannel metadata \u63d0\u53d6\u8def\u5f84\uff0c\u5f71\u54cd YoutubeTabIE \u4e2d selected_tab \u548c metadata \u7684\u8d4b\u503c\u884c\u4e3a",
-    "suggested_action": "\u79fb\u690d\uff1a\u5728 youtube/_tab.py \u4e2d\u540c\u6b65 `_extract_metadata_from_tabs` \u8c03\u7528\u903b\u8f91\uff0c\u786e\u4fdd channel metadata \u5728 selected_tab \u4e3a videos/live \u65f6\u88ab\u6b63\u786e\u63d0\u53d6\u5e76\u8d4b\u503c",
-    "skip": true,
-    "reason": "T2 \u903b\u8f91\u7ea7\u6539\u52a8\uff08\u7b7e\u540d/PO token/\u89e3\u6790\u8def\u5f84\uff09\uff0c\u9700\u4eba\u5de5\u9002\u914d\uff1b\u89c1 impact \u63cf\u8ff0"
+    "type": "T4",
+    "impact": "YouTube channel tab (Videos/Shorts/Live) \u89e3\u6790\u903b\u8f91\uff0c\u6d89\u53ca _tab.py \u4e2d YoutubeTabIE \u7684 metadata \u63d0\u53d6\u65f6\u673a\u8c03\u6574\u3002\u6211\u65b9 youtube/ \u76ee\u5f55\u4ec5\u5b9e\u73b0 innertube search + player \u63a5\u53e3\uff0c\u65e0 channel tab \u89e3\u6790\u5668\uff0c\u4e0d\u53d7\u5f71\u54cd\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\uff0c\u8df3\u8fc7\u3002"
   },
   {
     "sha": "d3ea2cf84a02dfff9cf92bf7ecc31ce936e64621",
     "subject": "[ie/whyp] Fix extractor (#17467)",
     "type": "T4",
-    "impact": "\u4e0a\u6e38 whyp extractor \u4fee\u6539\uff0c\u4e0e music_demo \u65e0\u5173\uff08\u6211\u65b9\u4ec5\u652f\u6301 audius/bilibili/youtube\uff09",
-    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1"
+    "impact": "whyp.it \u63d0\u53d6\u5668\u4fee\u590d\uff0cmusic_demo \u672a\u5b9e\u73b0 whyp.it \u6e90\uff0c\u4e0e\u73b0\u6709\u4ee3\u7801\uff08audius/bilibili/youtube\uff09\u65e0\u5173",
+    "suggested_action": "\u8df3\u8fc7"
   },
   {
     "sha": "ec9425fcd06b04cb980eb73c03aae241ef6e87a3",
     "subject": "[ie/bandcamp] Support browser impersonation (#17422)",
     "type": "T4",
-    "impact": "\u4e0e\u672c\u4ed3\u5e93\u65e0\u5173\uff1bmusic_demo \u4e0d\u652f\u6301 Bandcamp \u6e90",
-    "suggested_action": "\u65e0\u9700\u64cd\u4f5c"
+    "impact": "\u65e0\u2014\u2014music_demo \u672a\u5b9e\u73b0 bandcamp extractor\uff0c\u8be5\u6539\u52a8\u4ec5\u6d89\u53ca yt_dlp/extractor/bandcamp.py \u4e2d\u4e3a Bandcamp \u9875\u9762\u4e0b\u8f7d\u6dfb\u52a0 impersonate=True \u53ca\u6d4b\u8bd5\u6570\u636e\u66f4\u65b0",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
   },
   {
     "sha": "2bbfb9972c8f514740a5fcfdff38374d08e9c15c",
     "subject": "[ie/twitter:broadcast] Fix events handling (#17323)",
     "type": "T4",
-    "impact": "music_demo\u672a\u5b9e\u73b0twitter extractor\uff0c\u6b64\u6539\u52a8\u4e0d\u5f71\u54cd\u6211\u65b9\u4ee3\u7801",
-    "suggested_action": "\u5ffd\u7565"
+    "impact": "\u65e0\u5f71\u54cd\u3002music_demo \u672a\u5b9e\u73b0 Twitter/X extractor\uff08sources.json \u4ec5\u542b audius\uff0cextractor \u76ee\u5f55\u4ec5\u6709 audius/bilibili/youtube\uff09\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "537ed68684587fc9aa191275154f0c350f5a452a",
     "subject": "[ie/BFMTV] Fix extractor (#16905)",
     "type": "T4",
-    "impact": "\u4e0d\u6d89\u53ca music_demo \u7684 YouTube/Bilibili/Audius extractor",
-    "suggested_action": "\u5ffd\u7565"
+    "impact": "\u65e0\u5f71\u54cd\u3002BFMTV \u662f\u6cd5\u56fd\u7535\u89c6\u65b0\u95fb\u7ad9\u70b9\uff0cmusic_demo \u4ec5\u652f\u6301 YouTube / Bilibili / Audius\uff0c\u4e0d\u542b BFMTV extractor\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "370f7820ea187646cadc0985bc1ea45beac5be4a",
     "subject": "[ie/vimeo] Remove broken `macos_basic` client (#17481)",
     "type": "T4",
-    "impact": "\u4e0d\u5f71\u54cd music_demo\uff08Vimeo \u4e0d\u5728\u652f\u6301\u5e73\u53f0\u5217\u8868\u4e2d\uff09",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "music_demo \u65e0 Vimeo extractor\uff0c\u5b8c\u5168\u65e0\u5173",
+    "suggested_action": "\u65e0\u9700\u5904\u7406"
   },
   {
     "sha": "2c0bf960920da8c0a6595293a401ae6fdd311f76",
     "subject": "[ie/tiktok] Re-implement impersonation support (#17480)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd - music_demo \u4e0d\u652f\u6301 TikTok \u6e90",
-    "suggested_action": "\u5ffd\u7565"
+    "impact": "\u4ec5\u6d89\u53ca yt_dlp/extractor/tiktok.py\uff0cmusic_demo \u4e0d\u652f\u6301 TikTok\uff08\u4ee3\u7801\u5730\u56fe\u4e2d\u65e0 tiktok extractor\uff09\uff0c\u65e0\u4efb\u4f55\u5f71\u54cd",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
   },
   {
     "sha": "1b0074911e515f2affdddc4dd2f0ae5ddda9bb31",
     "subject": "[build] Update 11 dependencies (#17479)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd\uff08\u4ec5\u66f4\u65b0 Python \u6784\u5efa\u5de5\u5177\u94fe\u4e0e\u57fa\u7840\u4f9d\u8d56\uff1ahatchling\u3001charset-normalizer\u3001platformdirs\u3001pyinstaller \u7b49\uff09\uff0c\u4e0d\u6d89\u53ca extractor/player/\u641c\u7d22\u903b\u8f91",
-    "suggested_action": "\u65e0\u9700\u64cd\u4f5c"
+    "impact": "\u7eaf Python \u4f9d\u8d56\u7248\u672c\u5347\u7ea7\uff08charset-normalizer\u3001pyinstaller\u3001hatchling \u7b49\uff09\uff0c\u4ec5\u6d89\u53ca bundle/requirements/\u3001pyproject.toml\u3001uv.lock\uff0c\u4e0d\u5f71\u54cd\u4efb\u4f55 extractor \u903b\u8f91\u6216\u5e38\u91cf",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
   },
   {
     "sha": "42fc40026f5ae107020f30882be6683d3e80e546",
     "subject": "[build] Temporarily pin PyInstaller to v6.22.0 (#17478)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173\uff0c\u5c5e\u4e8e\u4e0a\u6e38\u6784\u5efa\u914d\u7f6e\u53d8\u66f4",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u4fee\u6539 pyproject.toml \u4e2d PyInstaller \u6784\u5efa\u4f9d\u8d56\u7684\u7248\u672c\u9489\u624e\uff0c\u4e0e music_demo \u7684 Rust/Tauri \u4ee3\u7801\u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "0d1e029d14058ddfb986fdafb07c00869c89105a",
     "subject": "[utils] Deprecate `random_uuidv4` (#17301)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd",
-    "suggested_action": "\u5ffd\u7565"
+    "impact": "\u65e0\u3002\u7eaf Python \u5185\u90e8\u5de5\u5177\u51fd\u6570\u5f03\u7528\uff08\u5c06 random_uuidv4 \u79fb\u5230 _deprecated.py\uff0ctennistv extractor \u6539\u7528 uuid.uuid4()\uff09\u3002\u4e0d\u6d89\u53ca YouTube/Bilibili extractor\uff0c\u65e0 client \u914d\u7f6e\u3001\u7aef\u70b9\u3001\u6b63\u5219\u6216\u7b7e\u540d\u903b\u8f91\u53d8\u66f4\uff0c\u4e0e\u6211\u65b9 Rust \u4ee3\u7801\u65e0\u5173\u8054\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
   },
   {
     "sha": "4ce0e4d331c34ea1fb8b7f7ec50a0036f3ddcab3",
     "subject": "[utils] Deprecate `number_of_digits` (#17300)",
     "type": "T4",
-    "impact": "\u65e0 - yt-dlp \u5185\u90e8\u5de5\u5177\u51fd\u6570\u5f03\u7528\u91cd\u6784\uff0c\u4e0d\u6d89\u53ca extractor\u3001client \u914d\u7f6e\u3001\u7aef\u70b9\u6216\u89e3\u6790\u903b\u8f91",
-    "suggested_action": "\u65e0\u9700\u64cd\u4f5c"
+    "impact": "\u65e0\u3002\u7eaf Python \u5185\u90e8\u5de5\u5177\u51fd\u6570\u5f03\u7528\uff08`number_of_digits` \u2192 \u5185\u8054 `len(str())`\uff09\uff0c\u4e0d\u6d89\u53ca\u7aef\u70b9\u3001client \u914d\u7f6e\u3001\u89e3\u6790\u903b\u8f91\u6216\u65b0 extractor\uff0c\u4e0e music_demo Rust \u4ee3\u7801\u65e0\u5173\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\uff0c\u8df3\u8fc7\u3002"
   },
   {
     "sha": "93a7a995e02b098d95b3e7e8d48a3fe16aa511ec",
     "subject": "[utils] `float_or_none`: Catch `OverflowError` (#17299)",
     "type": "T4",
-    "impact": "\u4e0a\u6e38\u901a\u7528\u5de5\u5177\u51fd\u6570 yt_dlp/utils/_utils.py \u53ca\u6d4b\u8bd5\uff0c\u4e0d\u6d89\u53ca music_demo \u4efb\u4f55 extractor/client/\u7aef\u70b9",
-    "suggested_action": "\u65e0\u9700\u540c\u6b65\uff0c\u5ffd\u7565"
+    "impact": "\u7eaf Python \u5185\u90e8\u5de5\u5177\u51fd\u6570\u4fee\u590d\uff08float_or_none \u589e\u52a0 OverflowError \u6355\u83b7\uff09\uff0cmusic_demo \u4e3a Rust \u81ea\u7814 extractor\uff0c\u4e0d\u8fd0\u884c\u65f6\u4f9d\u8d56 yt-dlp \u7684 utils\uff0c\u65e0\u5bf9\u5e94\u6587\u4ef6/\u673a\u5236",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1"
   },
   {
     "sha": "5d5b634d8e6b41dc2891847a5ea7a5a3f569a28c",
     "subject": "[ie/youtube] Add `web_embedded` client fallbacks (#17462)",
-    "type": "T1",
-    "impact": "youtube/api.rs \u2014 INNERTUBE_CLIENTS web_embedded config and DEFAULT_AUTHED_CLIENTS/DEFAULT_PREMIUM_CLIENTS ordering",
-    "suggested_action": "Add web_embedded client config to INNERTUBE_CLIENTS in src-tauri/src/youtube/api.rs (matching upstream key structure), and update the default client lists to include web_embedded in authed/premium fallback chains per upstream diff. No logic porting needed since music_demo does not implement the conditional append logic from _video.py.",
-    "translated": true
+    "type": "T2",
+    "impact": "youtube/api.rs + youtube/player.rs: \u4e0a\u6e38\u6539\u53d8\u4e86 client \u9009\u62e9/\u56de\u9000\u7b56\u7565\u2014\u2014(1) _DEFAULT_AUTHED_CLIENTS \u4ece (tv_downgraded, web) \u6539\u4e3a (web_embedded, tv_downgraded, web)\uff1b(2) _DEFAULT_PREMIUM_CLIENTS \u91cd\u6392\u4e3a (web_creator, tv_downgraded, web)\uff1b(3) 'made for kids' \u573a\u666f\u65b0\u589e web_embedded \u4f5c\u4e3a tv_downgraded \u4e4b\u524d\u7684\u56de\u9000\u3002\u9700\u786e\u8ba4\u6211\u65b9\u662f\u5426\u6709 WEB_EMBEDDED client \u5e38\u91cf\u53ca\u5bf9\u5e94\u56de\u9000\u94fe\u3002",
+    "suggested_action": "\u5728 api.rs \u4e2d\u786e\u8ba4/\u65b0\u589e WEB_EMBEDDED client \u914d\u7f6e\uff1b\u8c03\u6574 player.rs \u4e2d authed \u573a\u666f\u7684 client \u56de\u9000\u987a\u5e8f\u4e3a web_embedded \u2192 tv_downgraded \u2192 web\uff1bpremium \u573a\u666f\u91cd\u6392\u4e3a web_creator \u2192 tv_downgraded \u2192 web\uff1b'made for kids' \u5206\u652f\u5728 tv_downgraded \u524d\u63d2\u5165 web_embedded\u3002\u903b\u8f91\u8f83\u590d\u6742\uff0c\u5efa\u8bae\u4eba\u5de5\u9002\u914d\u540e cargo test \u9a8c\u8bc1\u3002",
+    "skip": true,
+    "reason": "T2 \u903b\u8f91\u7ea7\u6539\u52a8\uff08\u7b7e\u540d/PO token/\u89e3\u6790\u8def\u5f84\uff09\uff0c\u9700\u4eba\u5de5\u9002\u914d\uff1b\u89c1 impact \u63cf\u8ff0"
   },
   {
     "sha": "6218535213c4e9f4cd053707483f0c012e8e2fb8",
     "subject": "[ie/tiktok] Support share URLs (#17459)",
     "type": "T4",
-    "impact": "music_demo \u65e0 TikTok extractor\uff0c\u4e0e\u6b64\u65e0\u5173",
-    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1"
+    "impact": "\u65e0\u3002music_demo \u672a\u5b9e\u73b0 TikTok extractor\uff0c\u4e0a\u6e38 tiktok.py \u7684 URL \u6b63\u5219\u53d8\u66f4\u4e0e\u6211\u65b9\u4ee3\u7801\u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u64cd\u4f5c\u3002"
   },
   {
     "sha": "06ab8f6a907d9495c9a90605e5a03acc8e21f976",
     "subject": "[ie/tiktok] Fix formats extraction (#17460)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173\uff08music_demo \u4ec5\u652f\u6301 audius/youtube/bilibili \u4e09\u4e2a\u6765\u6e90\uff0c\u65e0 tiktok extractor\uff09",
-    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u540c\u6b65"
+    "impact": "\u65e0\u5f71\u54cd\u3002music_demo \u672a\u5b9e\u73b0 TikTok extractor\uff0c\u4ee3\u7801\u5730\u56fe\u4e2d\u4ec5\u6709 audius/bilibili/youtube \u4e09\u4e2a\u6765\u6e90\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "dae52d8386557f4c19ab58a9ae56062b8d52b3af",
     "subject": "[ie/youtube] Remove `android_vr` from default clients (#17461)",
-    "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd\u3002music_demo \u6709\u81ea\u7814 YouTube extractor\uff08yt_dlp \u4e0d\u8fd0\u884c\u65f6\u8c03\u7528\uff09\uff0c\u4e14\u672c commit \u4ec5\u79fb\u9664 yt-dlp \u5185\u90e8 `_DEFAULT_CLIENTS`/`_DEFAULT_JSLESS_CLIENTS` \u5217\u8868\u4e2d\u7684 `android_vr`\uff0c\u4e0d\u6539\u5ba2\u6237\u7aef\u5e38\u91cf\u3001\u7aef\u70b9\u3001\u6b63\u5219\u6216 PO \u7b56\u7565\u3002",
-    "suggested_action": "\u8df3\u8fc7"
+    "type": "T1",
+    "impact": "youtube/api.rs ANDROID_VR \u5e38\u91cf(api.rs:154, client_version=1.65.10)\u81ea 2026.08.17 \u8d77\u5bf9\u6240\u6709\u683c\u5f0f(\u542b live HLS / itag 18)\u8fd4\u56de 403\uff0c\u4e0a\u6e38\u5df2\u5c06\u5176\u4ece _DEFAULT_CLIENTS \u548c _DEFAULT_JSLESS_CLIENTS \u4e2d\u79fb\u9664\u3002\u6211\u65b9 player.rs \u82e5\u5b58\u5728 client \u56de\u9000\u94fe\u5305\u542b ANDROID_VR\uff0c\u9700\u540c\u6b65\u5254\u9664\uff1bapi.rs \u4e2d ANDROID_VR \u5e38\u91cf\u53ef\u4fdd\u7559\u4f46\u5e94\u6807\u8bb0 deprecated \u6216\u79fb\u9664\u51fa\u9ed8\u8ba4\u8f6e\u8f6c\u5217\u8868\u3002",
+    "suggested_action": "1) \u5728 youtube/player.rs \u4e2d\u5c06 ANDROID_VR \u4ece\u9ed8\u8ba4 client \u56de\u9000\u94fe\u4e2d\u5220\u9664\uff08\u4fdd\u7559 VISIONOS \u2192 WEB_REMIX \u2192 WEB \u7684\u987a\u5e8f\u5373\u53ef\uff09\uff1b2) \u5728 youtube/api.rs \u4e2d\u4e3a ANDROID_VR \u5e38\u91cf\u6dfb\u52a0 #[deprecated] \u6807\u6ce8\u6216\u6ce8\u91ca\u8bf4\u660e 2026.08.17 \u8d77 403\uff0c\u907f\u514d\u540e\u7eed\u8bef\u7528\uff1b3) \u82e5 ANDROID_VR \u65e0\u4efb\u4f55\u5176\u4ed6\u5f15\u7528\uff0c\u53ef\u76f4\u63a5\u5220\u9664\u8be5\u5e38\u91cf\u3002\u65e0\u9700\u6539\u52a8 client_version=1.65.10 \u672c\u8eab\uff08\u4e0a\u6e38\u4ecd\u4fdd\u7559\u8be5\u6761\u76ee\uff0c\u4ec5\u79fb\u51fa\u9ed8\u8ba4\u8f6e\u8f6c\uff09\u3002",
+    "translated": true
   },
   {
     "sha": "b375e1d85c8f32c1499bb6ea25f0f200fca25c33",
     "subject": "[ie/tiktok] Fix extractor (#17452)",
     "type": "T4",
-    "impact": "music_demo \u4e0d\u652f\u6301 TikTok \u7ad9\u70b9\uff0c\u6b64\u6539\u52a8\u4e0e\u6211\u65b9 YouTube/Bilibili/Audius extractor \u65e0\u5173",
-    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1"
+    "impact": "TikTok/Dailymotion \u4e13\u7528\uff1a\u5c06 _generate_blockbuster_headers \u4ece DailymotionIE \u4e0a\u63d0\u5230 InfoExtractor \u57fa\u7c7b\uff0cTikTok \u7528\u968f\u673a HTTP header \u66ff\u4ee3 impersonate=True \u7ed5\u8fc7 403\u3002music_demo \u65e0 TikTok/Dailymotion extractor\uff0c\u4e0d\u5f71\u54cd youtube/bilibili/audius \u4efb\u4f55\u6587\u4ef6\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\uff0c\u8df3\u8fc7\u3002"
   },
   {
     "sha": "f1896c57f5ba4b92741bb509790837d6838ec99e",
     "subject": "[build] Trigger nightly on requirement changes (#17450)",
     "type": "T4",
-    "impact": "\u65e0\uff0c\u4e0a\u6e38 .github/workflows \u6784\u5efa\u914d\u7f6e",
-    "suggested_action": "\u5ffd\u7565\uff0c\u4e0d\u6d89\u53ca music_demo \u4ee3\u7801"
+    "impact": "\u4ec5\u4fee\u6539 yt-dlp \u81ea\u8eab .github/workflows/release-nightly.yml\uff0c\u5c06 bundle/requirements/* \u52a0\u5165\u89e6\u53d1 nightly \u6784\u5efa\u7684\u8def\u5f84\u5217\u8868\u3002\u4e0e music_demo \u7684 Rust extractor / \u7aef\u70b9 / \u5e38\u91cf\u5747\u65e0\u5173\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "2bf72df3deaf3dc835d2ff1c99484f01723a5d13",
     "subject": "[build] Bump Windows PyInstaller requirements (#17449)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173\uff0c\u4ec5\u4fee\u6539 yt-dlp \u81ea\u8eab\u7684 Windows PyInstaller \u6253\u5305\u4f9d\u8d56\uff08bundle/requirements/*.txt\uff09",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "\u65e0\u5f71\u54cd\u3002\u4ec5\u66f4\u65b0 yt-dlp \u81ea\u8eab Windows PyInstaller \u6253\u5305\u7684 wheel URL \u548c\u54c8\u5e0c\uff0cmusic_demo \u4e3a\u72ec\u7acb Rust/Tauri \u9879\u76ee\uff0c\u4e0d\u4f9d\u8d56 yt-dlp \u7684 PyInstaller \u6784\u5efa\u4ea7\u7269\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "874af899e7da61d616c82a823a6865070ee4745d",
     "subject": "[ci] Update 7 actions in 10 workflows (#17345)",
     "type": "T4",
-    "impact": "\u65e0",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "\u65e0\u3002\u7eaf\u4e0a\u6e38 GitHub Actions \u7248\u672c\u5347\u7ea7\uff08checkout/setup-python/setup-node/codeql/pypi-publish/zizmor\uff09\uff0c\u5168\u90e8\u6539\u52a8\u4f4d\u4e8e .github/workflows/*.yml\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor\u3001client \u914d\u7f6e\u3001\u7b7e\u540d\u7b97\u6cd5\u6216\u7aef\u70b9\u903b\u8f91\u3002",
+    "suggested_action": "\u8df3\u8fc7\u3002music_demo \u4e0d\u8ffd\u8e2a\u4e0a\u6e38 CI \u57fa\u7840\u8bbe\u65bd\uff1b\u4e14 .github/ \u5c5e\u7981\u6b62\u6539\u52a8\u76ee\u5f55\u3002"
   },
   {
     "sha": "dedde412880cee41b73e532e4d398d269ed51832",
     "subject": "[build] Update 27 dependencies (#17346)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd",
-    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\u3002\u672c commit \u4ec5\u66f4\u65b0 Python \u4f9d\u8d56\u7248\u672c\uff08cffi\u3001certifi\u3001charset-normalizer\u3001curl-cffi\u3001websockets\u3001rich\u3001pygments \u7b49\uff09\u53ca\u5bf9\u5e94 hash\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u4ee3\u7801\u3001\u7b7e\u540d\u7b97\u6cd5\u6216\u89e3\u6790\u903b\u8f91\u53d8\u66f4\u3002music_demo \u4f7f\u7528\u81ea\u7814 YouTube/Bilibili extractor\uff0c\u4e0d\u4f9d\u8d56\u8fd9\u4e9b\u4e0a\u6e38 Python \u5305\uff0c\u6545\u65e0\u9700\u7ffb\u8bd1\u3002"
+    "impact": "\u7eaf Python \u6784\u5efa\u4f9d\u8d56\u7248\u672c\u5347\u7ea7\uff08certifi\u3001cffi\u3001charset-normalizer\u3001curl-cffi\u3001websockets\u3001packaging\u3001hatchling \u7b49\uff09\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55 extractor \u903b\u8f91\u3001\u7aef\u70b9\u3001client \u914d\u7f6e\u6216\u7b7e\u540d\u7b97\u6cd5\u3002music_demo \u4e3a Rust/Tauri \u81ea\u7814 extractor\uff0c\u4e0d\u8fd0\u884c\u65f6\u8c03\u7528 yt-dlp\uff0c\u65e0\u5173\u8054\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u4efb\u4f55\u4ee3\u7801\u53d8\u66f4\u3002"
   },
   {
     "sha": "5f22bafc14ac32f56efe960b1a754636388d72a4",
     "subject": "[build] Fix curl-cffi 0.16.x support on Python 3.10 (#17441)",
     "type": "T4",
-    "impact": "\u4e0e\u6211\u65b9\u4ee3\u7801\u65e0\u5173\uff0c\u4ec5\u4fee\u6539 yt-dlp \u9879\u76ee\u7684 pyproject.toml \u4f9d\u8d56\u58f0\u660e\uff0c\u6d89\u53ca Python \u6784\u5efa\u914d\u7f6e",
-    "suggested_action": "\u65e0\u9700\u64cd\u4f5c"
+    "impact": "\u65e0\u5f71\u54cd\u3002\u8be5 commit \u4ec5\u4fee\u6539 pyproject.toml \u4e2d curl-cffi \u53ef\u9009\u4f9d\u8d56\u7ec4\uff0c\u4e3a Python <3.11 \u589e\u52a0 typing-extensions \u4f9d\u8d56\uff0c\u5c5e\u4e8e yt-dlp \u81ea\u8eab\u7684 Python \u6253\u5305/\u6784\u5efa\u4fee\u590d\u3002music_demo \u662f\u81ea\u7814 Rust/Tauri \u9879\u76ee\uff0c\u4e0d\u8fd0\u884c\u65f6\u8c03\u7528 yt-dlp\uff0c\u4e0d\u6d89\u53ca Python \u4f9d\u8d56\u7ba1\u7406\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\uff0c\u8df3\u8fc7\u3002"
   },
   {
     "sha": "4e969d3a6ccf831246dd5c0c15c55376df09ccdf",
     "subject": "[cleanup] Misc (#17159)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd",
-    "suggested_action": "\u65e0\u9700\u5904\u7406"
+    "impact": "\u65e0\u3002\u672c commit \u4e3a\u6742\u9879\u6e05\u7406\uff1aCI \u77e9\u9635\u8c03\u6574\u3001Maintainers \u5217\u8868\u3001README \u63aa\u8f9e/typo \u4fee\u6b63\uff08webpage_client \u9ed8\u8ba4\u503c\u6587\u6863\u4ece web_safari \u66f4\u6b63\u4e3a web\uff09\u3001pyproject ruff \u7248\u672c\u5347\u7ea7\u3001unsupported.py \u8865\u9017\u53f7\u3001_tab.py \u65b0\u589e\u6d4b\u8bd5\u7528\u4f8b\u3002\u65e0 YouTube extractor \u903b\u8f91\u53d8\u66f4\uff0c\u4e0d\u5f71\u54cd music_demo\u3002",
+    "suggested_action": "\u65e0\u9700\u64cd\u4f5c\u3002\u82e5\u540e\u7eed\u6211\u65b9 youtube/api.rs \u4e2d webpage \u8bf7\u6c42\u786e\u5b9e\u4f7f\u7528 web_safari \u4f5c\u4e3a\u9ed8\u8ba4 client\uff0c\u53ef\u501f\u6b64\u6587\u6863\u4fee\u6b63\u786e\u8ba4\u5e94\u6539\u4e3a web\uff0c\u4f46\u672c commit \u672c\u8eab\u4e0d\u542b\u4ee3\u7801\u6539\u52a8\uff0c\u4e0d\u89e6\u53d1\u540c\u6b65\u3002"
   },
   {
     "sha": "4dc054d51c243c99ec1fe36d580bac9ccf7126d0",
     "subject": "[rh:curl_cffi] Support `curl_cffi` 0.16.x (#17439)",
     "type": "T4",
-    "impact": "\u65e0\u5173\uff1amusic_demo \u4f7f\u7528\u81ea\u7814 Rust extractor\uff0c\u4e0d\u8fd0\u884c\u65f6\u8c03\u7528 yt-dlp\uff0c\u4e5f\u4e0d\u4f9d\u8d56 curl_cffi/Python \u7f51\u7edc\u6808",
-    "suggested_action": "\u5ffd\u7565"
+    "impact": "\u65e0\u5f71\u54cd\u3002\u8be5 commit \u4ec5\u4fee\u6539 yt-dlp Python \u4fa7\u7684 curl_cffi \u7f51\u7edc\u5904\u7406\u5c42\uff08\u7248\u672c\u517c\u5bb9\u3001\u65b0\u589e chrome150 \u6307\u7eb9\u3001\u4ee3\u7406\u9519\u8bef\u7801\uff09\uff0cmusic_demo \u662f Rust/Tauri \u9879\u76ee\uff0c\u4e0d\u4f7f\u7528 curl_cffi\uff0c\u4e0d\u4f9d\u8d56 yt-dlp \u8fd0\u884c\u65f6\u3002",
+    "suggested_action": "\u65e0\u9700\u7ffb\u8bd1\uff0c\u8df3\u8fc7\u3002"
   },
   {
     "sha": "d2dcbfc5747190ad83093c7364491526bb724516",
     "subject": "[build] Support release tags that shadow branch names (#17409)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd",
-    "suggested_action": "\u5ffd\u7565\uff1a\u4ec5\u4fee\u6539\u4e0a\u6e38 .github/workflows/release.yml\uff0c\u4e0e\u6211\u65b9 src-tauri/src/ \u65e0\u5173"
+    "impact": "\u4ec5\u4fee\u6539 yt-dlp \u81ea\u8eab .github/workflows/release.yml \u4e2d git push \u7684 ref \u5199\u6cd5\uff08refs/tags/ \u524d\u7f00\uff09\uff0c\u907f\u514d tag \u540d\u4e0e branch \u540d\u51b2\u7a81\u3002\u4e0e music_demo \u7684 Rust/Tauri \u4ee3\u7801\u3001extractor\u3001\u64ad\u653e\u9002\u914d\u5c42\u5747\u65e0\u5173\u8054\u3002",
+    "suggested_action": "\u5ffd\u7565\uff0c\u65e0\u9700\u7ffb\u8bd1\u3002"
   },
   {
     "sha": "3f78dc4797e1d3f53caad63778d180e28d1345d6",
     "subject": "[test:socks] Fix compatibility with `websockets>=17` (#17433)",
     "type": "T4",
-    "impact": "\u4e0e music_demo \u65e0\u5173\uff08\u4e0a\u6e38 socks \u4ee3\u7406\u6d4b\u8bd5\u4ee3\u7801\uff09",
-    "suggested_action": "\u5ffd\u7565"
+    "impact": "\u65e0\u3002\u4ec5\u4fee\u6539 test/test_socks.py\uff08Python \u6d4b\u8bd5\u57fa\u7840\u8bbe\u65bd\u4e2d\u4e0e websockets \u5e93\u7248\u672c\u517c\u5bb9\u6027\u76f8\u5173\u7684\u65ad\u8a00/\u53c2\u6570\u8c03\u6574\uff09\uff0c\u4e0e music_demo \u7684 Rust extractor\u3001\u64ad\u653e\u9002\u914d\u5c42\u5747\u65e0\u5173\u8054\u3002",
+    "suggested_action": "skip \u2014 \u7eaf\u4e0a\u6e38\u6d4b\u8bd5\u6587\u4ef6\u6539\u52a8\uff0c\u4e0d\u6d89\u53ca\u4efb\u4f55\u6211\u65b9\u6e90\u7801"
   },
   {
     "sha": "3128f6a43399cec279aa3db37cb9c9c2ad95c539",
     "subject": "[test:networking] Fix logging handler removal test (#17379)",
     "type": "T4",
-    "impact": "\u65e0\u5f71\u54cd - \u4e0a\u6e38\u6d4b\u8bd5\u6587\u4ef6\u4fee\u6539",
-    "suggested_action": "\u8df3\u8fc7"
+    "impact": "\u65e0\u3002\u4ec5\u4fee\u6539 test/test_networking.py \u4e2d\u65e5\u5fd7 handler \u79fb\u9664\u65ad\u8a00\u5199\u6cd5\uff0c\u4e0d\u6d89\u53ca extractor\u3001client \u914d\u7f6e\u6216\u89e3\u6790\u903b\u8f91\u3002",
+    "suggested_action": "\u8df3\u8fc7\uff0c\u65e0\u9700\u540c\u6b65\u3002"
   }
 ]
