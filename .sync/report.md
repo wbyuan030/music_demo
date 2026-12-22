@@ -1,21 +1,19 @@
 # Upstream sync report
 
 - upstream:  (5d6b8c8cd19785c3086ae3a9ec618c45e25eb3bc)
-- commits analyzed: 211
-- T1 纯数据: 7 | T2 逻辑: 8 | T3 新来源: 1 | T4 无关: 195
+- commits analyzed: 212
+- T1 纯数据: 4 | T2 逻辑: 7 | T3 新来源: 0 | T4 无关: 201
 
 ## 需人工确认
 
-- 1cc573c4 [ie/youtube] Try to get muxed m3u8 formats for livestreams (#18251): youtube/player.rs + youtube/api.rs: (1) 直播视频检测逻辑——若 prs 中任一条 streamingData 含 isLive/isLiveNow，未认证时追加 android client、已认证且有 JSC 时追加 mweb client 以获取 muxed m3u8 流；(2) web_embedded 回退门槛收紧——仅当 JSC 可用且 REQUIRE_AUTH 未设置时才追加；(3) excluded_clients 集合使 `append_client` 尊重 `-` 前缀排除
-- 4a30f99a [ie/youtube] Fix `player_js_variant` extractor-arg (#18247): youtube/api.rs (INNERTUBE_CLIENTS: tv_samsung/tv_downgraded/visionos 的 FORCE_STS_V8→FORCE_STS_SUFFIX='001'); youtube/player.rs (player JS variant 选择逻辑从单字符串重构为 per-STS-suffix 字典 + 覆盖 map; 新增 house_es6 变体; _construct_player_url 增加 video_id 参数用于 STS 后缀推断); youtube/types.rs (可能涉及 variant 枚举/常量)
-- 129be085 [ie/youtube] Rework player JS handling (#18135): youtube/api.rs + youtube/player.rs: (1) _DEFAULT_CLIENTS 新增 web; (2) player_url 单值改为 player_url_map (per-client dict), 挑战求解改为按 player_url 分组; (3) 新增 STS_V5/STS_V8 双变体表, 默认变体改为 'recommended' 智能匹配; (4) STS 正则 [0-9]{5}→[0-9]{5,8}; (5) 移除 iframe_api 回退下载; (6) tv_downgraded/tv_samsung 特殊处理 (只用 ytcfg 取 player_url, 丢弃其余). 我方 api.rs 的 INNERTUBE_CLIENTS 默认列表、player.rs 的签名/n-challenge 求解路径均需适配
-- 29fd6035 [ie/youtube] Add another `web_embedded` fallback (#18188): youtube/player.rs 或 youtube/api.rs 中的 client fallback 逻辑：新增 `_is_gated_community` 检测（playabilityStatus.status==LOGIN_REQUIRED 且 reason=="Please sign in"），满足时无条件追加 web_embedded client；同时将 ios_producer 的追加从 `if not authenticated` 条件中解耦为无条件追加。若我方 Rust 实现有类似的 multi-client fallback 分支，需同步此新路径。
-- cb97503d [ie] Consider byte ranges when deduplicating formats (#17923): yt_dlp/extractor/common.py _remove_duplicate_formats：fragment 去重 key 从纯 URL frozenset 改为 (url, byte_range) 元组集合。若我方 youtube/player.rs 或 types.rs 中存在对 fragment 列表的去重逻辑（例如按 fragment URL 判重），则可能误删 byte_range 不同的合法 format 条目。
-- b2e6bb0d [ie/youtube] Apply temporary STS workaround (#18126): youtube/player.rs 或 youtube/types.rs 中解析 innertube player 响应里的 ytcfg.STS（signature timestamp）用于流 URL 签名解密；上游临时截断 STS 前 5 位以规避部分非 tcl variant 的 >5 位 STS 兼容问题
-- ee255912 [ie/youtube] Fix `web_embedded` client policies and deprioritize (#18051): 两处改动：(1) _base.py 给 web_safari 客户端补上 **WEB_PO_TOKEN_POLICIES，意味着 web_safari 也需走 PO token 策略；(2) _video.py 将 _DEFAULT_AUTHED_CLIENTS 从 (web_embedded, tv_samsung, web) 改为 (tv_samsung, web_embedded, web)，即登录态下 web_embedded 优先级从第一降为第二。我方 youtube/api.rs 中若有对应客户端 fallback 链或 PO token 策略判断，需同步调整顺序；web_safari 的 PO 策略若尚未实现则可后续补充。
-- 5d5b634d [ie/youtube] Add `web_embedded` client fallbacks (#17462): 上游修改了 _video.py 中客户端回退链：(1) _DEFAULT_AUTHED_CLIENTS 新增 web_embedded 为首位 (2) _DEFAULT_PREMIUM_CLIENTS 将 web_creator 提到首位 (3) made-for-kids 无 JS 场景在 tv_downgraded 前插入 web_embedded。我方 youtube/api.rs 使用固定 WEB_REMIX/ANDROID_VR 客户端，未实现 yt-dlp 式多级回退链，故实际影响极低。
-- 26a646ab [ie/spwn] Add extractor (#13536): 无。spwn.jp 是日本 VTuber 付费直播/粉丝俱乐部平台（SPWN / SPWN Crew），我方 extractor 仅覆盖 YouTube、Bilibili、Audius，不涉及该站点。
+- 3a5a0766 [ie/bilibili] Fix download errors (#18203): Bilibili CDN now rejects both unranged and open-ended range requests; requires 10MB closed-range chunks (http_chunk_size=10<<20). Affects bilibili/player.rs (stream URL delivery) and any Rust-side HTTP download logic for Bilibili. Also BilibiliAudioBaseIE now inherits BilibiliBaseIE, meaning audio tracks carry the same chunk-size constraint.
+- 7d45d628 [ie/youtube] Fix webpage client extraction (#18196): yt-dlp 内部多 client 播放器提取管线重构：webpage client 直接复用 watch 页 ytcfg 而非再下载；require_js_player 为 false 时跳过 player_url 提取；tv_downgraded/tv_samsung 特殊处理移到 player_ytcfg 置空之后。我方 youtube/player.rs（166 行）有从 watch 页 ytcfg 提取 player 信息的逻辑，但并未复刻 yt-dlp 的多 client 循环管线，整体语义影响较小。
+- 129be085 [ie/youtube] Rework player JS handling (#18135): youtube/player.rs + youtube/api.rs: (1) player_url 从单值变为 per-client map (player_url_map: client_name → url)，n/sig challenge 也变为按 player_url 分组；(2) 新增 tcl 变体族（8 位 STS），tv_downgraded 强制使用 tcl；(3) STS 正则从 [0-9]{5} 扩为 [0-9]{5,8}；(4) _DEFAULT_CLIENTS 加入 'web'；(5) 移除 iframe_api 回退下载逻辑；(6) 新增 'smart substitution' 变体选择逻辑。T1 数据层：新 variant path 字典、tv_downgraded/tv_samsung URL 映射、默认 client 列表。
+- 29fd6035 [ie/youtube] Add another `web_embedded` fallback (#18188): youtube/player.rs 或 youtube/api.rs 中的多 client 回退链（若存在）。上游新增 _is_gated_community 谓词（playabilityStatus.status==LOGIN_REQUIRED 且 reason=="Please sign in"），命中时额外追加 web_embedded client；同时把 ios_producer 从条件追加改为 android_vr/visionos 路径下无条件追加。music_demo 若未实现多 client fallback 链则无直接落点。
+- cb97503d [ie] Consider byte ranges when deduplicating formats (#17923): 上游 common.py 的 _remove_duplicate_formats 在 fragment 去重时加入了 byte_range (start,end) 作为 key 的一部分。music_demo 的 YouTube extractor（youtube/api.rs）解析 playerResponse 得到 formats 列表，若有等价的去重步骤（按 fragment url 去重），则同 url 不同 byte_range 的 segment 会被误删。但我方 Rust 侧大概率未实现完全对应的 fragment+byte_range 去重逻辑，实际影响极低。
+- b2e6bb0d [ie/youtube] Apply temporary STS workaround (#18126): YouTube STS（Signature Timestamp Seconds）提取逻辑变更：上游将 ytcfg 中的 STS 值截断为前 5 位数字（int(str(sts)[:5))），仅针对 tv_downgraded client 的临时规避。影响我方 youtube/api.rs 中 STS 提取及签名解码流程——若我方也从 ytcfg 读取 STS 用于 decipher，此截断策略可能需要同步（但上游已标注 TODO revert，属临时补丁）。
+- 5d5b634d [ie/youtube] Add `web_embedded` client fallbacks (#17462): youtube/api.rs 与 youtube/player.rs：上游将 _DEFAULT_AUTHED_CLIENTS 从 (tv_downgraded, web) 改为 (web_embedded, tv_downgraded, web)，_DEFAULT_PREMIUM_CLIENTS 重排为 (web_creator, tv_downgraded, web)，并在 'made for kids' 路径追加 web_embedded fallback。我方若有多 client 回退机制需同步新增 web_embedded 客户端配置并调整回退顺序。
 
 ## 测试
 
-- cargo test: 未全绿（见 .sync/test-output.txt），需人工修复
+- cargo test: 全绿
